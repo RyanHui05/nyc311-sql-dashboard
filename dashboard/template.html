@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYC 311: how fast are requests closed, and is it the same everywhere?</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10); --nodata: #efefef;
+  --s1: #257de0; --s2: #f47230; --muted: #c2c2c2;
+  /* ordinal ramp, income quintile 1 (lowest) .. 5 (highest) */
+  --q1: #84b9f3; --q2: #519ced; --q3: #257de0; --q4: #1b64be; --q5: #0e3d7e;
+  /* sequential ramp for the map, low .. high */
+  --m1: #cce3fd; --m2: #84b9f3; --m3: #338ced; --m4: #1b64be; --m5: #0e3d7e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10); --nodata: #383838;
+    --s1: #338ced; --s2: #e76624; --muted: #474747;
+    --q1: #1757ac; --q2: #2370cd; --q3: #338ced; --q4: #6aabf1; --q5: #b6d5f8;
+    --m1: #0f4a96; --m2: #1b64be; --m3: #338ced; --m4: #84b9f3; --m5: #cce3fd;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10); --nodata: #383838;
+  --s1: #338ced; --s2: #e76624; --muted: #474747;
+  --q1: #1757ac; --q2: #2370cd; --q3: #338ced; --q4: #6aabf1; --q5: #b6d5f8;
+  --m1: #0f4a96; --m2: #1b64be; --m3: #338ced; --m4: #84b9f3; --m5: #cce3fd;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.viz-root { background: var(--page); color: var(--ink); min-height: 100vh; padding: 24px clamp(12px, 3vw, 40px) 48px; }
+.wrap { max-width: 1280px; margin: 0 auto; }
+header h1 { font-size: 22px; font-weight: 650; margin: 0 0 6px; letter-spacing: -0.01em; }
+header .sub { color: var(--ink2); font-size: 13px; margin: 0; }
+.headline { margin: 14px 0 0; font-size: 15px; line-height: 1.5; max-width: 920px; }
+.topbar { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.theme { font-size: 12px; color: var(--ink2); white-space: nowrap; }
+.theme button { font: inherit; }
+
+.filters { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 16px; align-items: end;
+  background: var(--page); padding: 14px 0 12px; margin: 16px 0 4px; border-bottom: 1px solid var(--grid); }
+.filters label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink2); }
+select, .seg button, .btn { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--ring); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+select { min-width: 170px; }
+.seg { display: inline-flex; border: 1px solid var(--ring); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; border-right: 1px solid var(--ring); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.btn.link { border: 0; background: none; color: var(--ink2); text-decoration: underline; padding: 6px 4px; }
+:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 16px 0; }
+.tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 14px 16px; }
+.tile .k { font-size: 12px; color: var(--ink2); }
+.tile .v { font-size: 28px; font-weight: 600; margin: 4px 0 2px; }
+.tile .d { font-size: 12px; color: var(--ink2); }
+
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 16px; min-width: 0; }
+.span12 { grid-column: span 12; } .span7 { grid-column: span 7; } .span5 { grid-column: span 5; }
+.span6 { grid-column: span 6; }
+@media (max-width: 980px) { .span7, .span5, .span6 { grid-column: span 12; } }
+.card h2 { font-size: 15px; font-weight: 600; margin: 0; }
+.card .note { font-size: 12px; color: var(--ink2); margin: 4px 0 0; line-height: 1.45; }
+.card .scope { font-size: 11px; color: var(--ink2); margin-top: 2px; }
+.chead { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.chead .ctrls { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--ink2); margin: 0 0 8px; }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+.legend .ln { display: inline-block; width: 16px; height: 2px; vertical-align: 3px; margin-right: 6px; }
+svg { display: block; overflow: visible; }
+svg text { fill: var(--ink2); font-size: 11px; font-variant-numeric: tabular-nums; }
+svg .lbl { fill: var(--ink); font-size: 12px; font-variant-numeric: normal; }
+.table-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--grid); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { padding: 6px 10px; border-bottom: 1px solid var(--grid); text-align: right; font-variant-numeric: tabular-nums; }
+th { position: sticky; top: 0; background: var(--surface); color: var(--ink2); font-weight: 600; }
+th:first-child, td:first-child { text-align: left; }
+.prose { font-size: 13px; line-height: 1.55; }
+.prose ul { margin: 6px 0 0; padding-left: 18px; }
+.prose li { margin-bottom: 6px; }
+footer { margin-top: 20px; font-size: 12px; color: var(--ink2); line-height: 1.6; }
+footer a, .prose a { color: var(--ink2); }
+#tip { position: fixed; pointer-events: none; z-index: 20; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--ring); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.45;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12); max-width: 280px; display: none; }
+#tip b { font-weight: 600; }
+#tip .muted { color: var(--ink2); }
+.hit { fill: transparent; }
+.mapwrap { position: relative; }
+.empty { color: var(--ink2); font-size: 13px; padding: 40px 0; text-align: center; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <div>
+        <h1>NYC 311: how fast are requests closed, and is it the same in every neighbourhood?</h1>
+        <p class="sub" id="sub"></p>
+      </div>
+      <div class="theme">Theme
+        <span class="seg" id="theme">
+          <button data-v="auto" aria-pressed="true">Auto</button><button data-v="light" aria-pressed="false">Light</button><button data-v="dark" aria-pressed="false">Dark</button>
+        </span>
+      </div>
+    </div>
+    <p class="headline" id="headline"></p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filters for every chart">
+    <label>Year <span class="seg" id="f-year">
+      <button data-v="all" aria-pressed="true">2023 + 2024</button><button data-v="2023" aria-pressed="false">2023</button><button data-v="2024" aria-pressed="false">2024</button>
+    </span></label>
+    <label>Borough <select id="f-boro"></select></label>
+    <label>Category <select id="f-cat"></select></label>
+    <button class="btn link" id="f-reset">Reset filters</button>
+  </div>
+
+  <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+  <div class="grid">
+    <section class="card span7">
+      <div class="chead"><div><h2>Requests per week</h2><p class="scope">Filters: year, borough, category. Monday-to-Sunday weeks; partial weeks at the ends are left out.</p></div>
+        <div class="ctrls"><button class="btn" data-table="weekly">Table</button></div></div>
+      <div id="c-weekly"></div>
+    </section>
+    <section class="card span5">
+      <div class="chead"><div><h2>Requests by category</h2><p class="scope">Filters: year, borough (category highlights a bar)</p></div>
+        <div class="ctrls"><button class="btn" data-table="cats">Table</button></div></div>
+      <div id="c-cats"></div>
+    </section>
+
+    <section class="card span6">
+      <div class="chead"><div><h2 id="map-title">Requests per 1,000 residents, by ZIP area</h2>
+        <p class="scope">Filters: year, category (borough dims the rest of the city)</p></div>
+        <div class="ctrls"><span class="seg" id="map-metric"><button data-v="rate" aria-pressed="true">Per 1,000</button><button data-v="closed7" aria-pressed="false">Closed in 7 days</button></span>
+        <button class="btn" data-table="map">Table</button></div></div>
+      <div id="c-map" class="mapwrap"></div>
+    </section>
+    <section class="card span6">
+      <div class="chead"><div><h2>Share of requests still open, by neighbourhood income</h2>
+        <p class="note">Quintiles of residents by their ZIP's median household income (Q1 lowest). Still-open requests stay in the count (Kaplan-Meier), so slow cases are not dropped.</p>
+        <p class="scope">Filter: category. 2023 + 2024, all boroughs.</p></div>
+        <div class="ctrls"><span class="seg" id="km-range"><button data-v="168" aria-pressed="true">First 7 days</button><button data-v="720" aria-pressed="false">30 days</button></span>
+        <button class="btn" data-table="km">Table</button></div></div>
+      <div id="c-km"></div>
+    </section>
+
+    <section class="card span7">
+      <div class="chead"><div><h2>Same complaint, different neighbourhood</h2>
+        <p class="note">Share closed within 7 days in the lowest-income fifth of ZIPs (Q1) minus the highest-income fifth (Q5), for the largest complaint types. Lines are 95% intervals; filled dots mark gaps of at least 1 point whose interval excludes zero.</p>
+        <p class="scope">Filter: category. 2023 + 2024, all boroughs.</p></div>
+        <div class="ctrls"><button class="btn" data-table="gap">Table</button></div></div>
+      <div id="c-gap"></div>
+    </section>
+    <section class="card span5">
+      <div class="chead"><div><h2 id="std-title">Raw vs mix-adjusted: share closed within 24 hours</h2>
+        <p class="note">Raw rates mix in what people complain about. The adjusted rate gives every income quintile the same citywide complaint-type mix (direct standardisation).</p>
+        <p class="scope">2023 + 2024, all boroughs and categories.</p></div>
+        <div class="ctrls"><span class="seg" id="std-win"><button data-v="24h" aria-pressed="true">24 h</button><button data-v="7d" aria-pressed="false">7 days</button><button data-v="30d" aria-pressed="false">30 days</button></span>
+        <button class="btn" data-table="std">Table</button></div></div>
+      <div id="c-std"></div>
+    </section>
+
+    <section class="card span6">
+      <div class="chead"><div><h2>Unusual days</h2>
+        <p class="note">Days whose total requests were at least 4 robust standard deviations from the same weekday over the previous 8 weeks, with the complaint type that moved most.</p>
+        <p class="scope">All of the city, every category.</p></div></div>
+      <div id="c-anom"></div>
+    </section>
+    <section class="card span6 prose">
+      <h2>What this dashboard does not show</h2>
+      <ul id="caveats"></ul>
+    </section>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const D = /*__DATA__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const S = { year: "all", boro: "all", cat: "all", metric: "rate", kmRange: 168, stdWin: "24h", tables: {} };
+const nf = new Intl.NumberFormat("en-US");
+const fmt = (v, d = 0) => (v == null || Number.isNaN(v)) ? "–" : v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (v, d = 1) => (v == null || Number.isNaN(v)) ? "–" : fmt(100 * v, d) + "%";
+const titleCase = s => s.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+const QCOL = ["var(--q1)", "var(--q2)", "var(--q3)", "var(--q4)", "var(--q5)"];
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") e.textContent = v; else if (k === "style") e.setAttribute("style", v); else e.setAttribute(k, v);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function svgFor(container, w, h) {
+  container.innerHTML = "";
+  return el("svg", { width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: "img" }, container);
+}
+function ticks(min, max, n = 5) {
+  const span = max - min || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
+  const out = [];
+  for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+const compact = v => Math.abs(v) >= 1e6 ? fmt(v / 1e6, 1) + "M" : Math.abs(v) >= 1e3 ? fmt(v / 1e3, Math.abs(v) >= 1e4 ? 0 : 1) + "k" : fmt(v);
+
+// ---------- tooltip ----------
+const tip = document.getElementById("tip");
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => { tip.style.display = "none"; };
+
+// ---------- table view ----------
+function table(container, cols, rows) {
+  container.innerHTML = "";
+  const w = document.createElement("div"); w.className = "table-wrap";
+  const t = document.createElement("table");
+  t.innerHTML = "<thead><tr>" + cols.map(c => `<th scope="col">${c}</th>`).join("") + "</tr></thead><tbody>" +
+    rows.map(r => "<tr>" + r.map(v => `<td>${v}</td>`).join("") + "</tr>").join("") + "</tbody>";
+  w.appendChild(t); container.appendChild(w);
+}
+
+// ---------- filtering ----------
+const yearOk = y => S.year === "all" || +S.year === y;
+const nYears = () => S.year === "all" ? 2 : 1;
+function popFor(boro) {
+  if (boro === "all") return Object.values(D.boro_pop).reduce((a, b) => a + b, 0);
+  const name = D.boros[boro];
+  return D.boro_pop[name] || null;
+}
+
+// ---------- KPIs ----------
+function renderKpis() {
+  let req = 0, c24 = 0, c7 = 0, open = 0;
+  for (const r of D.weekly) {
+    if (!yearOk(r[0]) || (S.boro !== "all" && r[2] !== +S.boro) || (S.cat !== "all" && r[3] !== +S.cat)) continue;
+    req += r[4]; c24 += r[5]; c7 += r[6]; open += r[7];
+  }
+  const pop = popFor(S.boro);
+  const per = pop ? req / pop * 1000 / nYears() : null;
+  const tiles = [
+    ["Requests", nf.format(req), per == null ? "No population for unspecified borough" : `${fmt(per, 1)} per 1,000 residents a year`],
+    ["Closed within 24 hours", pct(req ? c24 / req : null), "Still-open requests count as not closed"],
+    ["Closed within 7 days", pct(req ? c7 / req : null), "Still-open requests count as not closed"],
+    ["Still open at the snapshot", pct(req ? open / req : null, 2), `${nf.format(open)} requests, as of ${D.meta.snapshot.slice(0, 10)}`],
+  ];
+  document.getElementById("kpis").innerHTML = tiles.map(([k, v, d]) =>
+    `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+}
+
+// ---------- weekly line ----------
+function weeklySeries() {
+  const m = new Map();
+  for (const r of D.weekly) {
+    if (!yearOk(r[0]) || (S.boro !== "all" && r[2] !== +S.boro) || (S.cat !== "all" && r[3] !== +S.cat)) continue;
+    m.set(r[1], (m.get(r[1]) || 0) + r[4]);
+  }
+  // keep whole weeks only: a week that starts before, or ends after, the selected years is partial
+  const y0 = S.year === "all" ? 2023 : +S.year, y1 = S.year === "all" ? 2024 : +S.year;
+  const lo = new Date(y0, 0, 1), hi = new Date(y1, 11, 31);
+  return [...m.entries()].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([d, v]) => ({ d: new Date(d + "T00:00:00"), k: d, v }))
+    .filter(p => p.d >= lo && new Date(p.d.getTime() + 6 * 864e5) <= hi);
+}
+function renderWeekly() {
+  const box = document.getElementById("c-weekly"), pts = weeklySeries();
+  if (S.tables.weekly) return table(box, ["Week starting", "Requests"], pts.map(p => [p.k, nf.format(p.v)]));
+  if (!pts.length) { box.innerHTML = '<div class="empty">No requests for this selection.</div>'; return; }
+  const W = box.clientWidth, H = 260, m = { l: 48, r: 12, t: 10, b: 28 };
+  const svg = svgFor(box, W, H);
+  const x0 = pts[0].d.getTime(), x1 = pts[pts.length - 1].d.getTime();
+  const ymax = Math.max(...pts.map(p => p.v)) * 1.08;
+  const X = t => m.l + (t - x0) / Math.max(1, x1 - x0) * (W - m.l - m.r);
+  const Y = v => H - m.b - v / ymax * (H - m.t - m.b);
+  for (const t of ticks(0, ymax, 4)) {
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: t === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }, svg);
+    el("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end", text: compact(t) }, svg);
+  }
+  const first = new Date(pts[0].d); first.setDate(1);
+  for (let d = new Date(first); d.getTime() <= x1; d.setMonth(d.getMonth() + 1)) {
+    if (d.getTime() < x0 || d.getMonth() % 3) continue;
+    const lab = d.toLocaleString("en-US", { month: "short" }) + (d.getMonth() === 0 ? " " + d.getFullYear() : "");
+    el("text", { x: X(d.getTime()), y: H - 8, "text-anchor": "middle", text: lab }, svg);
+  }
+  el("path", { d: pts.map((p, i) => (i ? "L" : "M") + X(p.d.getTime()).toFixed(1) + "," + Y(p.v).toFixed(1)).join(""),
+    fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+  // partial first/last week note
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" }, svg);
+  const dot = el("circle", { r: 4, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" }, svg);
+  const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: "hit" }, svg);
+  hit.addEventListener("mousemove", ev => {
+    const bx = svg.getBoundingClientRect(), px = (ev.clientX - bx.left);
+    let best = 0, bd = Infinity;
+    pts.forEach((p, i) => { const dd = Math.abs(X(p.d.getTime()) - px); if (dd < bd) { bd = dd; best = i; } });
+    const p = pts[best], cx = X(p.d.getTime());
+    cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", cx); dot.setAttribute("cy", Y(p.v)); dot.setAttribute("visibility", "visible");
+    showTip(`<b>Week of ${p.d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</b><br>${nf.format(p.v)} requests`, ev);
+  });
+  hit.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+}
+
+// ---------- categories bars ----------
+function catRows() {
+  const agg = D.cats.map((c, i) => ({ i, c, req: 0, c7: 0 }));
+  for (const r of D.weekly) {
+    if (!yearOk(r[0]) || (S.boro !== "all" && r[2] !== +S.boro)) continue;
+    agg[r[3]].req += r[4]; agg[r[3]].c7 += r[6];
+  }
+  return agg.filter(a => a.req > 0).sort((a, b) => b.req - a.req);
+}
+function renderCats() {
+  const box = document.getElementById("c-cats"), rows = catRows();
+  const total = rows.reduce((a, r) => a + r.req, 0);
+  if (S.tables.cats) return table(box, ["Category", "Requests", "Share of all", "Closed in 7 days"],
+    rows.map(r => [r.c, nf.format(r.req), pct(r.req / total), pct(r.c7 / r.req)]));
+  const W = box.clientWidth, bh = 18, gap = 6, labW = Math.min(190, W * 0.42), m = { t: 4, r: 64 };
+  const H = m.t + rows.length * (bh + gap);
+  const svg = svgFor(box, W, H);
+  const vmax = Math.max(...rows.map(r => r.req));
+  rows.forEach((r, k) => {
+    const y = m.t + k * (bh + gap), w = Math.max(2, r.req / vmax * (W - labW - m.r));
+    const on = S.cat === "all" || +S.cat === r.i;
+    el("text", { x: labW - 8, y: y + bh / 2 + 4, "text-anchor": "end", class: "lbl", text: r.c, style: on ? "" : "fill: var(--ink2)" }, svg);
+    el("path", { d: `M${labW},${y}h${w - 4}a4,4 0 0 1 4,4v${bh - 8}a4,4 0 0 1 -4,4h${-(w - 4)}z`,
+      style: `fill: ${on ? "var(--s1)" : "var(--muted)"}` }, svg);
+    el("text", { x: labW + w + 6, y: y + bh / 2 + 4, text: compact(r.req) }, svg);
+    const hit = el("rect", { x: 0, y: y - gap / 2, width: W, height: bh + gap, class: "hit" }, svg);
+    hit.addEventListener("mousemove", ev => showTip(`<b>${r.c}</b><br>${nf.format(r.req)} requests (${pct(r.req / total)} of all)<br>Closed within 7 days: ${pct(r.c7 / r.req)}<br><span class="muted">Click to filter by this category</span>`, ev));
+    hit.addEventListener("mouseleave", hideTip);
+    hit.style.cursor = "pointer";
+    hit.addEventListener("click", () => { S.cat = (S.cat !== "all" && +S.cat === r.i) ? "all" : String(r.i); syncControls(); renderAll(); });
+  });
+}
+
+// ---------- map ----------
+function mapValues() {
+  const agg = D.mods.map(() => ({ req: 0, c7: 0 }));
+  for (const r of D.zip) {
+    if (!yearOk(r[0]) || (S.cat !== "all" && r[2] !== +S.cat)) continue;
+    agg[r[1]].req += r[3]; agg[r[1]].c7 += r[4];
+  }
+  return D.mods.map((m, i) => {
+    const a = agg[i];
+    const inBoro = S.boro === "all" || m.borough === D.boros[+S.boro];
+    let v = null;
+    if (S.metric === "rate") v = m.pop >= 1000 ? a.req / m.pop * 1000 / nYears() : null;
+    else v = a.req >= 50 ? a.c7 / a.req : null;
+    return { m, i, req: a.req, c7: a.c7, v, inBoro };
+  });
+}
+function quantileBreaks(vals, k = 5) {
+  const s = vals.slice().sort((a, b) => a - b);
+  const q = p => s[Math.min(s.length - 1, Math.floor(p * (s.length - 1)))];
+  const b = []; for (let j = 1; j < k; j++) b.push(q(j / k));
+  return b;
+}
+function renderMap() {
+  const box = document.getElementById("c-map"), rows = mapValues();
+  document.getElementById("map-title").textContent = S.metric === "rate"
+    ? "Requests per 1,000 residents a year, by ZIP area" : "Share closed within 7 days, by ZIP area";
+  const show = v => S.metric === "rate" ? fmt(v, 0) : pct(v, 0);
+  if (S.tables.map) return table(box, ["ZIP area", "Borough", "Residents", "Median household income", "Requests", S.metric === "rate" ? "Per 1,000 a year" : "Closed in 7 days"],
+    rows.filter(r => r.inBoro).sort((a, b) => (b.v ?? -1) - (a.v ?? -1)).map(r =>
+      [r.m.label, r.m.borough ? titleCase(r.m.borough) : "–", nf.format(r.m.pop), r.m.income ? "$" + nf.format(r.m.income) : "–", nf.format(r.req), r.v == null ? "–" : show(r.v)]));
+  const vals = rows.filter(r => r.v != null && r.inBoro).map(r => r.v);
+  box.innerHTML = "";
+  if (!vals.length) { box.innerHTML = '<div class="empty">No data for this selection.</div>'; return; }
+  const br = quantileBreaks(vals);
+  const bin = v => br.findIndex(b => v <= b) === -1 ? 4 : br.findIndex(b => v <= b);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const edges = [lo, ...br, hi];
+  const leg = document.createElement("div"); leg.className = "legend";
+  leg.innerHTML = [0, 1, 2, 3, 4].map(j => `<span><span class="sw" style="background: var(--m${j + 1})"></span>${show(edges[j])}–${show(edges[j + 1])}</span>`).join("") +
+    `<span><span class="sw" style="background: var(--nodata)"></span>${S.metric === "rate" ? "Fewer than 1,000 residents" : "Fewer than 50 requests"}</span>`;
+  box.appendChild(leg);
+  const W = box.clientWidth, H = W * D.map_h / D.map_w;
+  const svg = el("svg", { width: W, height: Math.min(H, 520), viewBox: `0 0 ${D.map_w} ${D.map_h}`, preserveAspectRatio: "xMidYMid meet", role: "img",
+    "aria-label": "Map of New York City ZIP areas" }, box);
+  for (const r of rows) {
+    const fill = (r.v == null) ? "var(--nodata)" : `var(--m${bin(r.v) + 1})`;
+    const p = el("path", { d: r.m.d, style: `fill: ${fill}; stroke: var(--surface); stroke-width: 0.6; opacity: ${r.inBoro ? 1 : 0.18}` }, svg);
+    p.addEventListener("mousemove", ev => {
+      p.style.stroke = "var(--ink)"; p.style.strokeWidth = "1.5"; svg.appendChild(p);
+      showTip(`<b>ZIP area ${r.m.label}</b>${r.m.borough ? " · " + titleCase(r.m.borough) : ""}<br>` +
+        `${S.metric === "rate" ? "Per 1,000 residents a year" : "Closed within 7 days"}: <b>${r.v == null ? "–" : show(r.v)}</b><br>` +
+        `${nf.format(r.req)} requests · ${nf.format(r.m.pop)} residents<br>` +
+        `<span class="muted">Median household income ${r.m.income ? "$" + nf.format(r.m.income) : "n/a"}</span>`, ev);
+    });
+    p.addEventListener("mouseleave", () => { p.style.stroke = "var(--surface)"; p.style.strokeWidth = "0.6"; hideTip(); });
+  }
+}
+
+// ---------- Kaplan-Meier ----------
+function renderKm() {
+  const box = document.getElementById("c-km");
+  const key = S.cat === "all" ? "All" : D.cats[+S.cat];
+  const km = D.km[key];
+  const hrs = D.km_hours;
+  if (!km) { box.innerHTML = '<div class="empty">No survival curve for this category (no requests in ZIPs with an income quintile).</div>'; return; }
+  const qs = Object.keys(km).sort();
+  const qinfo = Object.fromEntries(D.quintiles.map(q => [String(q.income_quintile), q]));
+  const qname = q => `Q${q}` + (qinfo[q] ? ` ($${compact(qinfo[q].min_income)}–$${compact(qinfo[q].max_income)})` : "");
+  if (S.tables.km) {
+    const pick = [1, 2, 4, 8, 12, 24, 48, 72, 120, 168, 336, 504, 720].filter(h => hrs.includes(h));
+    return table(box, ["Hours after filing", ...qs.map(q => "Still open, Q" + q)],
+      pick.map(h => [h, ...qs.map(q => pct(km[q][hrs.indexOf(h)]))]));
+  }
+  box.innerHTML = "";
+  const leg = document.createElement("div"); leg.className = "legend";
+  leg.innerHTML = qs.map(q => `<span><span class="ln" style="background:${QCOL[q - 1]}"></span>${qname(q)}</span>`).join("");
+  box.appendChild(leg);
+  const W = box.clientWidth, H = 270, m = { l: 44, r: 40, t: 8, b: 30 };
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+  const tmax = S.kmRange;
+  const idx = hrs.map((h, i) => i).filter(i => hrs[i] <= tmax);
+  const X = h => m.l + h / tmax * (W - m.l - m.r), Y = v => H - m.b - v * (H - m.t - m.b);
+  for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: t === 0 ? "var(--axis)" : "var(--grid)" }, svg);
+    el("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end", text: (100 * t) + "%" }, svg);
+  }
+  const xt = tmax <= 168 ? [0, 24, 48, 72, 96, 120, 144, 168] : [0, 168, 336, 504, 720];
+  for (const h of xt) el("text", { x: X(h), y: H - 10, "text-anchor": "middle", text: h === 0 ? "0" : (h / 24) + (h === 24 ? " day" : " days") }, svg);
+  for (const q of qs) {
+    const s = km[q];
+    el("path", { d: idx.map((i, k) => (k ? "L" : "M") + X(hrs[i]).toFixed(1) + "," + Y(s[i]).toFixed(1)).join(""),
+      fill: "none", style: `stroke: ${QCOL[q - 1]}`, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+  }
+  // direct labels for the two ends of the income scale only
+  const last = idx[idx.length - 1];
+  const ends = [qs[0], qs[qs.length - 1]].map(q => ({ q, y: Y(km[q][last]) }));
+  ends.sort((a, b) => a.y - b.y);                       // top line first, so labels keep the lines' order
+  if (ends[1].y - ends[0].y < 12) { const mid = (ends[0].y + ends[1].y) / 2; ends[0].y = mid - 7; ends[1].y = mid + 7; }
+  for (const e of ends) el("text", { x: W - m.r + 6, y: e.y + 4, class: "lbl", text: "Q" + e.q }, svg);
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", visibility: "hidden" }, svg);
+  const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, class: "hit" }, svg);
+  hit.addEventListener("mousemove", ev => {
+    const bx = svg.getBoundingClientRect(), h = (ev.clientX - bx.left - m.l) / (W - m.l - m.r) * tmax;
+    let bi = idx[0]; for (const i of idx) if (Math.abs(hrs[i] - h) < Math.abs(hrs[bi] - h)) bi = i;
+    cross.setAttribute("x1", X(hrs[bi])); cross.setAttribute("x2", X(hrs[bi])); cross.setAttribute("visibility", "visible");
+    const when = hrs[bi] < 48 ? `${hrs[bi]} hours` : `${fmt(hrs[bi] / 24, hrs[bi] % 24 ? 1 : 0)} days`;
+    showTip(`<b>${when} after filing</b><br>` + qs.slice().reverse().map(q => `<span class="sw" style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${QCOL[q - 1]};margin-right:6px"></span>Q${q}: ${pct(km[q][bi])} still open`).join("<br>"), ev);
+  });
+  hit.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("visibility", "hidden"); });
+  // summary under the chart, read off the same curves
+  const at = (q, h) => km[q][hrs.indexOf(h)];
+  const med = q => { const i = km[q].findIndex(v => v <= 0.5); return i < 0 ? "over 30 days" : hrs[i] + " h"; };
+  const sum = document.createElement("div"); sum.style.marginTop = "14px";
+  box.appendChild(sum);
+  table(sum, ["Income quintile", "Half closed by", "Still open at 24 h", "at 7 days", "at 30 days"],
+    qs.map(q => ["Q" + q + (q === "1" ? " (lowest)" : q === "5" ? " (highest)" : ""), med(q), pct(at(q, 24)), pct(at(q, 168)), pct(at(q, 720))]));
+}
+
+// ---------- within-type gap ----------
+function renderGap() {
+  const box = document.getElementById("c-gap");
+  let rows = D.gap.filter(r => S.cat === "all" || r.category === D.cats[+S.cat]).slice(0, 20);
+  if (S.tables.gap) return table(box, ["Complaint type", "Agency", "Q1 requests", "Q5 requests", "Closed 7d, Q1", "Closed 7d, Q5", "Gap (pts)", "95% interval", "Verdict"],
+    rows.map(r => [r.complaint_type, r.agency, nf.format(r.n_q1), nf.format(r.n_q5), fmt(r.pct_closed_7d_q1, 1) + "%", fmt(r.pct_closed_7d_q5, 1) + "%", fmt(r.gap_pp, 1), `${fmt(r.gap_ci_low, 1)} to ${fmt(r.gap_ci_high, 1)}`, r.verdict]));
+  if (!rows.length) { box.innerHTML = '<div class="empty">None of the 25 largest complaint types is in this category.</div>'; return; }
+  const W = box.clientWidth, rh = 22, labW = Math.min(270, W * 0.45), m = { t: 20, r: 16, b: 26 };
+  const H = m.t + rows.length * rh + m.b;
+  const svg = svgFor(box, W, H);
+  const ext = Math.max(5, ...rows.map(r => Math.max(Math.abs(r.gap_ci_low), Math.abs(r.gap_ci_high)))) * 1.05;
+  const X = v => labW + (v + ext) / (2 * ext) * (W - labW - m.r);
+  for (const t of ticks(-ext, ext, 6)) {
+    el("line", { x1: X(t), x2: X(t), y1: m.t - 6, y2: H - m.b, stroke: t === 0 ? "var(--axis)" : "var(--grid)" }, svg);
+    el("text", { x: X(t), y: H - 8, "text-anchor": "middle", text: (t > 0 ? "+" : "") + fmt(t, Math.abs(t) < 1 && t !== 0 ? 1 : 0) }, svg);
+  }
+  el("text", { x: X(-ext), y: 10, text: "← Q1 closed less often" }, svg);
+  el("text", { x: X(ext), y: 10, "text-anchor": "end", text: "Q1 closed more often →" }, svg);
+  rows.forEach((r, k) => {
+    const y = m.t + k * rh + rh / 2, sig = r.verdict !== "no clear gap";
+    const base = r.complaint_type.length > 28 ? r.complaint_type.slice(0, 27) + "…" : r.complaint_type;
+    const name = `${base} · ${r.agency}`;
+    el("text", { x: labW - 10, y: y + 4, "text-anchor": "end", class: "lbl", text: name }, svg);
+    el("line", { x1: X(r.gap_ci_low), x2: X(r.gap_ci_high), y1: y, y2: y, stroke: "var(--ink2)", "stroke-width": 1.5 }, svg);
+    el("circle", { cx: X(r.gap_pp), cy: y, r: 5, style: sig ? "fill: var(--s1); stroke: var(--surface); stroke-width: 2" : "fill: var(--surface); stroke: var(--ink2); stroke-width: 1.5" }, svg);
+    const hit = el("rect", { x: 0, y: y - rh / 2, width: W, height: rh, class: "hit" }, svg);
+    hit.addEventListener("mousemove", ev => showTip(`<b>${r.complaint_type}</b> <span class="muted">(${r.agency})</span><br>` +
+      `Closed within 7 days: Q1 ${fmt(r.pct_closed_7d_q1, 1)}% vs Q5 ${fmt(r.pct_closed_7d_q5, 1)}%<br>` +
+      `Gap ${r.gap_pp > 0 ? "+" : ""}${fmt(r.gap_pp, 1)} points (95% interval ${fmt(r.gap_ci_low, 1)} to ${fmt(r.gap_ci_high, 1)})<br>` +
+      `<span class="muted">${nf.format(r.n_q1)} Q1 and ${nf.format(r.n_q5)} Q5 requests · ${r.verdict}</span>`, ev));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+}
+
+// ---------- raw vs adjusted ----------
+function renderStd() {
+  const box = document.getElementById("c-std"), w = S.stdWin;
+  const wl = { "24h": "24 hours", "7d": "7 days", "30d": "30 days" }[w];
+  document.getElementById("std-title").textContent = `Raw vs mix-adjusted: share closed within ${wl}`;
+  const rows = D.std.map(r => ({ ...r, raw: r["raw_pct_closed_" + w], adj: r["mix_adjusted_pct_closed_" + w] }));
+  if (S.tables.std) return table(box, ["Income quintile", "Requests", "Raw, 24 h", "Adjusted, 24 h", "Raw, 7 days", "Adjusted, 7 days", "Raw, 30 days", "Adjusted, 30 days"],
+    D.std.map(r => ["Q" + r.income_quintile, nf.format(r.requests), ...["24h", "7d", "30d"].flatMap(k => [fmt(r["raw_pct_closed_" + k], 1) + "%", fmt(r["mix_adjusted_pct_closed_" + k], 1) + "%"])]));
+  box.innerHTML = "";
+  const leg = document.createElement("div"); leg.className = "legend";
+  leg.innerHTML = '<span><span class="sw" style="background: var(--s2); border-radius: 50%"></span>Raw</span><span><span class="sw" style="background: var(--s1); border-radius: 50%"></span>Same complaint mix for every quintile</span>';
+  box.appendChild(leg);
+  const W = box.clientWidth, rh = 34, labW = 44, m = { t: 6, r: 44, b: 26 };
+  const H = m.t + rows.length * rh + m.b;
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img" }, box);
+  const all = rows.flatMap(r => [r.raw, r.adj]);
+  const lo = Math.floor(Math.min(...all) - 1), hi = Math.ceil(Math.max(...all) + 1);
+  const X = v => labW + (v - lo) / (hi - lo) * (W - labW - m.r);
+  for (const t of ticks(lo, hi, 5)) {
+    el("line", { x1: X(t), x2: X(t), y1: m.t, y2: H - m.b, stroke: "var(--grid)" }, svg);
+    el("text", { x: X(t), y: H - 8, "text-anchor": "middle", text: fmt(t) + "%" }, svg);
+  }
+  rows.forEach((r, k) => {
+    const y = m.t + k * rh + rh / 2;
+    el("text", { x: 0, y: y + 4, class: "lbl", text: "Q" + r.income_quintile }, svg);
+    el("line", { x1: X(r.raw), x2: X(r.adj), y1: y, y2: y, stroke: "var(--axis)", "stroke-width": 2 }, svg);
+    el("circle", { cx: X(r.raw), cy: y, r: 6, style: "fill: var(--s2); stroke: var(--surface); stroke-width: 2" }, svg);
+    el("circle", { cx: X(r.adj), cy: y, r: 6, style: "fill: var(--s1); stroke: var(--surface); stroke-width: 2" }, svg);
+    const hit = el("rect", { x: 0, y: y - rh / 2, width: W, height: rh, class: "hit" }, svg);
+    hit.addEventListener("mousemove", ev => showTip(`<b>Income quintile ${r.income_quintile}</b><br>Raw: ${fmt(r.raw, 1)}% closed within ${wl}<br>Same complaint mix: ${fmt(r.adj, 1)}%<br><span class="muted">${nf.format(r.requests)} requests</span>`, ev));
+    hit.addEventListener("mouseleave", hideTip);
+  });
+  el("text", { x: W, y: m.t + 4, "text-anchor": "end", text: "lowest income" }, svg);
+  el("text", { x: W, y: m.t + (rows.length - 1) * rh + rh / 2 + 4, "text-anchor": "end", text: "highest" }, svg);
+}
+
+// ---------- anomalies ----------
+function renderAnom() {
+  const rows = D.anomalies.slice().sort((a, b) => Math.abs(b.robust_z) - Math.abs(a.robust_z)).slice(0, 10)
+    .sort((a, b) => a.day < b.day ? -1 : 1);
+  table(document.getElementById("c-anom"), ["Day", "Requests", "Usual (median)", "Robust z", "Biggest mover", "Its count vs usual"],
+    rows.map(r => [`${r.day} ${r.weekday}`, nf.format(r.requests), nf.format(r.baseline_median), fmt(r.robust_z, 1), r.main_driver, `${nf.format(r.driver_requests)} vs ${nf.format(r.driver_baseline)}`]));
+}
+
+// ---------- text ----------
+function renderText() {
+  const k = D.km_summary, q1 = k[0], q5 = k[k.length - 1];
+  const s1 = D.std[0], s5 = D.std[D.std.length - 1];
+  const gc = D.gap_counts || {};
+  const later = q5.pct_open_after_30d > q1.pct_open_after_30d;
+  document.getElementById("headline").innerHTML =
+    `Half of the requests from the lowest-income fifth of residents (by ZIP) were still open after <b>${q1.km_median_hours} hours</b>, against <b>${q5.km_median_hours} hours</b> in the highest-income fifth. ` +
+    `Within 24 hours, ${fmt(s1.raw_pct_closed_24h, 1)}% vs ${fmt(s5.raw_pct_closed_24h, 1)}% were closed; give both groups the same mix of complaint types and it is ` +
+    `<b>${fmt(s1.mix_adjusted_pct_closed_24h, 1)}% vs ${fmt(s5.mix_adjusted_pct_closed_24h, 1)}%</b>, so the gap comes from <i>which</i> complaints are filed. ` +
+    (later ? `At 30 days the order reverses: ${fmt(q5.pct_open_after_30d, 1)}% of the highest-income fifth's requests are still open vs ${fmt(q1.pct_open_after_30d, 1)}%. ` : "") +
+    `Across the ${D.gap_types} complaint types with 300+ requests in both groups, ${gc["Q1 slower"] || 0} are closed less often within 7 days in lower-income ZIPs, ` +
+    `${gc["Q1 faster"] || 0} more often, and ${gc["no clear gap"] || 0} show no clear gap.`;
+  document.getElementById("sub").textContent =
+    `${nf.format(D.meta.requests)} service requests filed in 2023 and 2024 · NYC Open Data · closure status as of ${D.meta.snapshot.slice(0, 10)} · ${D.meta.tests_pass} data tests passed`;
+  const cav = [
+    "<b>Requests measure reporting, not problems.</b> Neighbourhoods differ in how likely residents are to call 311, so a low rate does not mean fewer problems.",
+    "<b>Closed is not the same as fixed.</b> “Closed” is the agency closing the ticket. Some close within seconds (referrals, “no violation observed”), and closure codes vary by agency.",
+    "<b>Income is by area, not by person.</b> Quintiles use each ZIP's median household income (Census ACS 2018–2022), weighted so each quintile holds about a fifth of residents. Nothing here describes who filed a request.",
+    "<b>These are associations, not causes.</b> Building age, agency workload and complaint wording also differ by area; the adjusted rate only removes differences in complaint type.",
+    `<b>Some requests are not on the map.</b> Requests without a valid ZIP, and ${nf.format(D.meta.unmapped_requests)} requests in ZIPs with no matching boundary, are left out of the map and the income charts.`,
+    "<b>ZIP codes are approximate areas.</b> Census ZCTAs and the city's modified ZCTAs stand in for postal ZIP codes; a few ZIPs are merged.",
+  ];
+  document.getElementById("caveats").innerHTML = cav.map(c => `<li>${c}</li>`).join("");
+  document.getElementById("footer").innerHTML =
+    'Sources: <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9">NYC 311 Service Requests</a> (NYC Open Data); ' +
+    'U.S. Census Bureau, ACS 2018–2022 5-year tables B19013 and B01003 by ZCTA; ' +
+    '<a href="https://data.cityofnewyork.us/Health/Modified-Zip-Code-Tabulation-Areas-MODZCTA-/pri4-ifjk">Modified ZIP Code Tabulation Areas</a> (NYC DOHMH); borough populations (NYC Department of City Planning, 2020). ' +
+    'NYC Open Data is free to use under the NYC Open Data terms of use; Census data are public domain. ' +
+    'Built with PostgreSQL (star schema, window functions, CTEs, a Kaplan-Meier materialized view); every number on this page comes from the SQL in the project repository.';
+}
+
+// ---------- controls ----------
+function seg(id, onPick) {
+  const g = document.getElementById(id);
+  g.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    onPick(b.dataset.v);
+  });
+}
+function syncControls() {
+  document.querySelectorAll("#f-year button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === String(S.year)));
+  document.getElementById("f-boro").value = S.boro;
+  document.getElementById("f-cat").value = S.cat;
+}
+function renderAll() { renderKpis(); renderWeekly(); renderCats(); renderMap(); renderKm(); renderGap(); renderStd(); }
+
+function init() {
+  const fb = document.getElementById("f-boro"), fc = document.getElementById("f-cat");
+  fb.innerHTML = '<option value="all">All boroughs</option>' + D.boros.map((b, i) => `<option value="${i}">${titleCase(b)}</option>`).join("");
+  fc.innerHTML = '<option value="all">All categories</option>' + D.cats.map((c, i) => `<option value="${i}">${c}</option>`).join("");
+  fb.addEventListener("change", () => { S.boro = fb.value; renderAll(); });
+  fc.addEventListener("change", () => { S.cat = fc.value; renderAll(); });
+  seg("f-year", v => { S.year = v; renderAll(); });
+  seg("map-metric", v => { S.metric = v; renderMap(); });
+  seg("km-range", v => { S.kmRange = +v; renderKm(); });
+  seg("std-win", v => { S.stdWin = v; renderStd(); });
+  seg("theme", v => { if (v === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", v); });
+  document.getElementById("f-reset").addEventListener("click", () => { S.year = "all"; S.boro = "all"; S.cat = "all"; syncControls(); renderAll(); });
+  document.querySelectorAll("[data-table]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.table; S.tables[k] = !S.tables[k]; b.textContent = S.tables[k] ? "Chart" : "Table";
+    ({ weekly: renderWeekly, cats: renderCats, map: renderMap, km: renderKm, gap: renderGap, std: renderStd })[k]();
+  }));
+  const qt = new URLSearchParams(location.search).get("theme");          // e.g. index.html?theme=light
+  if (qt === "light" || qt === "dark") {
+    document.documentElement.setAttribute("data-theme", qt);
+    document.querySelectorAll("#theme button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === qt));
+  }
+  renderText(); renderAnom(); renderAll();
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(renderAll, 150); });
+}
+init();
+</script>
+</body>
+</html>

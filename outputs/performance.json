@@ -1,0 +1,24 @@
+{
+  "queries_ms": {
+    "a01_kpis_by_year": 14704.201,
+    "a02_category_yoy": 1572.309,
+    "a03_type_movers": 1574.298,
+    "a04_daily_anomalies": 16930.247,
+    "a05_backlog": 4110.597,
+    "a06_agency_performance": 11172.005,
+    "a07_slowest_types": 10115.032,
+    "a08_equity_volume": 1421.435,
+    "a09_equity_resolution": 19885.05,
+    "a10_heat_by_quintile": 1529.619,
+    "a11_noise_hour_weekday": 2240.987,
+    "a12_channel_shift": 1846.394,
+    "a13_borough_per_capita": 1739.032,
+    "a14_data_quality_by_agency": 1542.742,
+    "a15_km_time_to_close": 39.098,
+    "a16_km_summary": 10958.565,
+    "a17_within_type_gap": 5976.564
+  },
+  "km_refresh_s": 17.92851170001086,
+  "index_on_ms": 9.555,
+  "index_off_ms": 1372.396
+}

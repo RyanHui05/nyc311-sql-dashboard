@@ -1,0 +1,31 @@
+category,rank_in_category,agency,complaint_type,closed,median_hours,category_median_hours,pct_closed_7d
+Buildings & construction,1,DOB,Building/Use,20948,2373.9,371.8,14.7
+Buildings & construction,2,DOB,Elevator,20864,727.7,371.8,20.7
+Buildings & construction,3,DOB,Special Projects Inspection Team (Spit),4451,588.4,371.8,30.6
+Health & food safety,1,DOHMH,Day Care,1536,4586.7,24.0,0.0
+Health & food safety,2,DOHMH,Mobile Food Vendor,6699,4484.1,24.0,0.0
+Health & food safety,3,DOHMH,Food Establishment,12512,3207.8,24.0,0.0
+Heat & hot water,1,HPD,Heat/Hot Water,261783,36.4,36.4,99.8
+Housing conditions,1,HPD,Outside Building,1299,326.3,207.9,30.2
+Housing conditions,2,HPD,Elevator,1680,315.0,207.9,33.1
+Housing conditions,3,HPD,Appliance,22552,313.3,207.9,32.7
+Noise,1,EDC,Noise - Helicopter,24876,840.7,0.9,2.7
+Noise,2,DEP,Noise,55487,67.8,0.9,78.6
+Noise,3,NYPD,Noise - Residential,379251,0.9,0.9,100.0
+Other,1,DOE,School Maintenance,1751,595.9,110.4,34.6
+Other,2,DCWP,Consumer Complaint,19258,92.5,110.4,54.9
+Parks & trees,1,DPR,New Tree Request,20952,8143.0,620.0,0.3
+Parks & trees,2,DPR,Root/Sewer/Sidewalk Condition,9884,2938.2,620.0,5.5
+Parks & trees,3,DPR,Overgrown Tree/Branches,17771,886.0,620.0,35.0
+Public safety & homelessness,1,DHS,Encampment,12424,36.5,0.8,69.6
+Public safety & homelessness,2,NYPD,Animal-Abuse,9655,1.5,0.8,100.0
+Public safety & homelessness,3,NYPD,Drinking,4465,1.0,0.8,100.0
+Sanitation & environment,1,DSNY,Lot Condition,1835,4624.9,39.9,8.9
+Sanitation & environment,2,DSNY,Graffiti,21648,377.0,39.9,33.8
+Sanitation & environment,3,DSNY,Sanitation Worker Or Vehicle Complaint,2769,93.4,39.9,77.0
+Streets & infrastructure,1,DOT,Curb Condition,7041,262.0,25.1,20.7
+Streets & infrastructure,2,DOT,Sidewalk Condition,25154,187.2,25.1,46.2
+Streets & infrastructure,3,DOT,Street Light Condition,28979,141.8,25.1,56.2
+Vehicles & parking,1,TLC,Taxi Complaint,6532,2102.4,1.8,0.5
+Vehicles & parking,2,TLC,For Hire Vehicle Complaint,21521,2046.5,1.8,1.2
+Vehicles & parking,3,DOT,Broken Parking Meter,2611,163.4,1.8,51.7

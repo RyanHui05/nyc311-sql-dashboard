@@ -1,0 +1,23 @@
+category,year,requests,pct_of_year,requests_prev_year,pct_change_vs_prev_year
+Vehicles & parking,2024,853474,24.7,812336.0,5.1
+Noise,2024,753278,21.8,686283.0,9.8
+Housing conditions,2024,469177,13.6,455624.0,3.0
+Streets & infrastructure,2024,299680,8.7,281715.0,6.4
+Sanitation & environment,2024,293081,8.5,274690.0,6.7
+Heat & hot water,2024,264750,7.7,231323.0,14.5
+Public safety & homelessness,2024,170483,4.9,146313.0,16.5
+Parks & trees,2024,138406,4.0,127794.0,8.3
+Buildings & construction,2024,102817,3.0,100958.0,1.8
+Health & food safety,2024,90567,2.6,85189.0,6.3
+Other,2024,21884,0.6,22498.0,-2.7
+Vehicles & parking,2023,812336,25.2,,
+Noise,2023,686283,21.3,,
+Housing conditions,2023,455624,14.1,,
+Streets & infrastructure,2023,281715,8.7,,
+Sanitation & environment,2023,274690,8.5,,
+Heat & hot water,2023,231323,7.2,,
+Public safety & homelessness,2023,146313,4.5,,
+Parks & trees,2023,127794,4.0,,
+Buildings & construction,2023,100958,3.1,,
+Health & food safety,2023,85189,2.6,,
+Other,2023,22498,0.7,,

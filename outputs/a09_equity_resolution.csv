@@ -1,0 +1,6 @@
+income_quintile,requests,closed_only_median_hours,raw_pct_closed_24h,mix_adjusted_pct_closed_24h,raw_pct_closed_7d,mix_adjusted_pct_closed_7d,raw_pct_closed_30d,mix_adjusted_pct_closed_30d,types_in_standard,pct_of_requests_covered
+1,1456196,16.8,53.5,58.5,77.9,79.3,90.9,89.7,138,99.8
+2,1319556,7.6,60.0,58.2,81.4,79.1,91.5,89.5,138,99.8
+3,1230650,5.8,60.9,58.8,81.7,79.4,90.7,89.1,138,99.8
+4,1222211,6.9,61.3,58.6,80.1,79.4,88.2,88.9,138,99.8
+5,1360296,5.2,58.0,58.6,75.6,78.6,85.1,88.9,138,99.8

@@ -1,0 +1,55 @@
+day,weekday,requests,baseline_median,robust_z,main_driver,driver_requests,driver_baseline
+2023-10-03,Tue,12599,9250,23.2,Paint/Plaster,684,228
+2024-04-15,Mon,15900,9091,22.5,Heat/Hot Water,2386,825
+2023-09-29,Fri,17962,9435,20.4,Water Leak,3194,118
+2023-12-25,Mon,5596,10223,-12.5,Heat/Hot Water,716,1413
+2023-11-01,Wed,11373,9612,12.2,Heat/Hot Water,2738,346
+2023-11-02,Thu,11352,9780,10.3,Heat/Hot Water,2783,281
+2023-07-04,Tue,11022,9321,10.1,Illegal Fireworks,2759,28
+2024-02-13,Tue,7375,9669,-9.0,Illegal Parking,830,1343
+2023-10-04,Wed,11832,9310,8.9,Paint/Plaster,549,210
+2023-09-23,Sat,7007,8780,-8.7,Noise - Street/Sidewalk,452,1112
+2024-09-12,Thu,11064,9319,8.4,Noise - Residential,1216,593
+2023-10-01,Sun,11287,8821,8.3,Heat/Hot Water,670,93
+2023-09-30,Sat,10449,8780,8.2,Heat/Hot Water,685,84
+2024-01-01,Mon,7269,10223,-8.0,Heat/Hot Water,850,1394
+2023-11-23,Thu,6243,9606,-7.4,Illegal Parking,1103,1496
+2023-10-07,Sat,7015,8834,-7.3,Noise - Street/Sidewalk,481,1007
+2023-09-24,Sun,6687,8892,-6.6,Noise - Street/Sidewalk,381,1233
+2024-10-15,Tue,12048,9690,6.3,Heat/Hot Water,2128,140
+2023-10-02,Mon,13403,9257,6.2,Paint/Plaster,732,217
+2023-10-20,Fri,8418,9581,-6.2,Water Leak,191,522
+2024-03-03,Sun,8341,7277,6.1,Noise - Street/Sidewalk,632,154
+2024-05-27,Mon,7055,9770,-5.9,Heat/Hot Water,157,671
+2024-07-12,Fri,8233,10118,-5.9,Noise - Residential,680,1007
+2024-09-14,Sat,10772,8865,5.8,Noise - Residential,2741,1469
+2024-02-20,Tue,8593,9587,-5.8,Illegal Parking,1133,1255
+2024-02-08,Thu,8848,9686,-5.7,Heat/Hot Water,858,1494
+2024-05-15,Wed,8088,9383,-5.6,Heat/Hot Water,180,559
+2024-06-08,Sat,9767,8106,5.6,Noise - Street/Sidewalk,1418,618
+2024-09-15,Sun,14586,9018,5.5,Noise - Residential,6559,1529
+2024-09-16,Mon,12977,9959,5.5,Noise - Residential,2927,798
+2024-04-12,Fri,7344,8835,-5.3,Heat/Hot Water,0,792
+2024-06-01,Sat,9983,8053,5.3,Noise - Street/Sidewalk,1340,486
+2024-06-15,Sat,9712,8149,5.2,Noise - Street/Sidewalk,1322,758
+2024-10-16,Wed,11162,9407,5.2,Heat/Hot Water,2333,152
+2024-10-25,Fri,9224,10004,-5.0,Noise - Street/Sidewalk,510,701
+2024-11-19,Tue,14551,10097,4.9,Noise - Residential,3654,1062
+2023-07-05,Wed,11643,8974,4.9,Illegal Fireworks,1173,22
+2023-04-14,Fri,9520,7941,4.8,Noise - Street/Sidewalk,1069,191
+2024-09-23,Mon,13362,10211,4.6,Noise - Residential,4177,1092
+2024-11-20,Wed,13824,9691,4.6,Noise - Residential,3860,721
+2023-09-16,Sat,9307,8745,4.5,Noise - Residential,1822,1338
+2023-06-07,Wed,8290,9036,-4.5,Heat/Hot Water,116,357
+2023-03-09,Thu,8916,8107,4.4,Heat/Hot Water,1214,939
+2023-03-01,Wed,7494,8476,-4.4,Illegal Parking,1049,1252
+2023-12-30,Sat,7000,7987,-4.3,Heat/Hot Water,813,1066
+2024-11-22,Fri,10726,9885,4.3,Heat/Hot Water,2532,629
+2024-10-29,Tue,11878,10140,4.3,Noise - Residential,2911,786
+2024-02-27,Tue,8856,9587,-4.2,Heat/Hot Water,690,1571
+2024-04-28,Sun,8880,7885,4.1,Noise - Street/Sidewalk,972,463
+2023-09-04,Mon,8248,9742,-4.1,Unsanitary Condition,237,505
+2024-11-29,Fri,8974,9885,-4.1,Noise - Street/Sidewalk,169,483
+2023-05-01,Mon,10959,8585,4.1,Sewer,569,64
+2024-09-05,Thu,9952,9245,4.1,Illegal Parking,1616,1334
+2023-12-29,Fri,8146,9330,-4.0,Heat/Hot Water,632,1384

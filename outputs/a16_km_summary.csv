@@ -1,0 +1,6 @@
+income_quintile,requests,pct_censored,km_median_hours,closed_only_median_hours,pct_open_after_24h,pct_open_after_7d,pct_open_after_30d
+1,1456196,0.79,18,16.8,46.5,22.1,9.1
+2,1319556,0.98,9,7.6,40.0,18.6,8.5
+3,1230650,1.17,7,5.8,39.1,18.3,9.3
+4,1222211,2.13,8,6.9,38.7,19.9,11.8
+5,1360296,3.24,8,5.2,42.0,24.4,14.9

@@ -1,0 +1,21 @@
+direction,rank,agency,complaint_type,category,n_2023,n_2024,change,pct_change
+riser,1,NYPD,Noise - Residential,Noise,298453,379296,80843,27.1
+riser,2,HPD,Heat/Hot Water,Heat & hot water,231323,264750,33427,14.5
+riser,3,NYPD,Illegal Parking,Vehicles & parking,476809,505728,28919,6.1
+riser,4,NYPD,Noise - Street/Sidewalk,Noise,147449,163001,15552,10.5
+riser,5,DEP,Lead,Sanitation & environment,10822,25668,14846,137.2
+riser,6,DSNY,Vendor Enforcement,Sanitation & environment,13959,25975,12016,86.1
+riser,7,DEP,Water System,Streets & infrastructure,53616,65276,11660,21.7
+riser,8,DSNY,Dirty Condition,Sanitation & environment,49657,59118,9461,19.1
+riser,9,DSNY,Graffiti,Sanitation & environment,13595,21694,8099,59.6
+riser,10,DOT,Street Condition,Streets & infrastructure,64093,71158,7065,11.0
+faller,1,EDC,Noise - Helicopter,Noise,59127,28686,-30441,-51.5
+faller,2,DSNY,Missed Collection,Sanitation & environment,55927,32936,-22991,-41.1
+faller,3,DSNY,Electronics Waste Appointment,Sanitation & environment,8465,0,-8465,-100.0
+faller,4,DEP,Sewer,Streets & infrastructure,29935,25651,-4284,-14.3
+faller,5,DOT,Street Light Condition,Streets & infrastructure,34543,30881,-3662,-10.6
+faller,6,DOHMH,Smoking,Health & food safety,4227,967,-3260,-77.1
+faller,7,DEP,Air Quality,Sanitation & environment,11720,9274,-2446,-20.9
+faller,8,NYPD,Noise - Vehicle,Noise,51256,48834,-2422,-4.7
+faller,9,DSNY,Derelict Vehicles,Vehicles & parking,51301,49189,-2112,-4.1
+faller,10,DOHMH,Rodent,Health & food safety,41748,39726,-2022,-4.8

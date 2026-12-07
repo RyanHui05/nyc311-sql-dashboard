@@ -1,0 +1,497 @@
+﻿=== a01_kpis_by_year: 2 rows, 7.1s
+ year  requests pct_with_usable_close pct_still_open pct_instant_close pct_closed_before_open median_hours p90_hours pct_closed_1d pct_closed_7d
+ 2023   3224723                  97.9           1.92               2.2                   0.13          7.9     710.4          58.8          79.6
+ 2024   3457597                  98.1           1.85               1.9                   0.03          8.1     543.5          60.2          81.4 
+
+=== a02_category_yoy: 22 rows, 0.9s
+                    category  year  requests pct_of_year  requests_prev_year pct_change_vs_prev_year
+          Vehicles & parking  2024    853474        24.7            812336.0                     5.1
+                       Noise  2024    753278        21.8            686283.0                     9.8
+          Housing conditions  2024    469177        13.6            455624.0                     3.0
+    Streets & infrastructure  2024    299680         8.7            281715.0                     6.4
+    Sanitation & environment  2024    293081         8.5            274690.0                     6.7
+            Heat & hot water  2024    264750         7.7            231323.0                    14.5
+Public safety & homelessness  2024    170483         4.9            146313.0                    16.5
+               Parks & trees  2024    138406         4.0            127794.0                     8.3
+    Buildings & construction  2024    102817         3.0            100958.0                     1.8
+        Health & food safety  2024     90567         2.6             85189.0                     6.3
+                       Other  2024     21884         0.6             22498.0                    -2.7
+          Vehicles & parking  2023    812336        25.2                 NaN                    None
+                       Noise  2023    686283        21.3                 NaN                    None
+          Housing conditions  2023    455624        14.1                 NaN                    None
+    Streets & infrastructure  2023    281715         8.7                 NaN                    None
+    Sanitation & environment  2023    274690         8.5                 NaN                    None
+            Heat & hot water  2023    231323         7.2                 NaN                    None
+Public safety & homelessness  2023    146313         4.5                 NaN                    None
+               Parks & trees  2023    127794         4.0                 NaN                    None
+    Buildings & construction  2023    100958         3.1                 NaN                    None
+        Health & food safety  2023     85189         2.6                 NaN                    None
+                       Other  2023     22498         0.7                 NaN                    None 
+
+=== a03_type_movers: 20 rows, 1.0s
+direction  rank agency                complaint_type                 category  n_2023  n_2024  change pct_change
+    riser     1   NYPD           Noise - Residential                    Noise  298453  379296   80843       27.1
+    riser     2    HPD                Heat/Hot Water         Heat & hot water  231323  264750   33427       14.5
+    riser     3   NYPD               Illegal Parking       Vehicles & parking  476809  505728   28919        6.1
+    riser     4   NYPD       Noise - Street/Sidewalk                    Noise  147449  163001   15552       10.5
+    riser     5    DEP                          Lead Sanitation & environment   10822   25668   14846      137.2
+    riser     6   DSNY            Vendor Enforcement Sanitation & environment   13959   25975   12016       86.1
+    riser     7    DEP                  Water System Streets & infrastructure   53616   65276   11660       21.7
+    riser     8   DSNY               Dirty Condition Sanitation & environment   49657   59118    9461       19.1
+    riser     9   DSNY                      Graffiti Sanitation & environment   13595   21694    8099       59.6
+    riser    10    DOT              Street Condition Streets & infrastructure   64093   71158    7065       11.0
+   faller     1    EDC            Noise - Helicopter                    Noise   59127   28686  -30441      -51.5
+   faller     2   DSNY             Missed Collection Sanitation & environment   55927   32936  -22991      -41.1
+   faller     3   DSNY Electronics Waste Appointment Sanitation & environment    8465       0   -8465     -100.0
+   faller     4    DEP                         Sewer Streets & infrastructure   29935   25651   -4284      -14.3
+   faller     5    DOT        Street Light Condition Streets & infrastructure   34543   30881   -3662      -10.6
+   faller     6  DOHMH                       Smoking     Health & food safety    4227     967   -3260      -77.1
+   faller     7    DEP                   Air Quality Sanitation & environment   11720    9274   -2446      -20.9
+   faller     8   NYPD               Noise - Vehicle                    Noise   51256   48834   -2422       -4.7
+   faller     9   DSNY             Derelict Vehicles       Vehicles & parking   51301   49189   -2112       -4.1
+   faller    10  DOHMH                        Rodent     Health & food safety   41748   39726   -2022       -4.8 
+
+=== a04_daily_anomalies: 54 rows, 12.2s
+       day weekday  requests baseline_median robust_z             main_driver  driver_requests driver_baseline
+2023-10-03     Tue     12599            9250     23.2           Paint/Plaster              684             228
+2024-04-15     Mon     15900            9091     22.5          Heat/Hot Water             2386             825
+2023-09-29     Fri     17962            9435     20.4              Water Leak             3194             118
+2023-12-25     Mon      5596           10223    -12.5          Heat/Hot Water              716            1413
+2023-11-01     Wed     11373            9612     12.2          Heat/Hot Water             2738             346
+2023-11-02     Thu     11352            9780     10.3          Heat/Hot Water             2783             281
+2023-07-04     Tue     11022            9321     10.1       Illegal Fireworks             2759              28
+2024-02-13     Tue      7375            9669     -9.0         Illegal Parking              830            1343
+2023-10-04     Wed     11832            9310      8.9           Paint/Plaster              549             210
+2023-09-23     Sat      7007            8780     -8.7 Noise - Street/Sidewalk              452            1112
+2024-09-12     Thu     11064            9319      8.4     Noise - Residential             1216             593
+2023-10-01     Sun     11287            8821      8.3          Heat/Hot Water              670              93
+2023-09-30     Sat     10449            8780      8.2          Heat/Hot Water              685              84
+2024-01-01     Mon      7269           10223     -8.0          Heat/Hot Water              850            1394
+2023-11-23     Thu      6243            9606     -7.4         Illegal Parking             1103            1496
+2023-10-07     Sat      7015            8834     -7.3 Noise - Street/Sidewalk              481            1007
+2023-09-24     Sun      6687            8892     -6.6 Noise - Street/Sidewalk              381            1233
+2024-10-15     Tue     12048            9690      6.3          Heat/Hot Water             2128             140
+2023-10-02     Mon     13403            9257      6.2           Paint/Plaster              732             217
+2023-10-20     Fri      8418            9581     -6.2              Water Leak              191             522
+2024-03-03     Sun      8341            7277      6.1 Noise - Street/Sidewalk              632             154
+2024-05-27     Mon      7055            9770     -5.9          Heat/Hot Water              157             671
+2024-07-12     Fri      8233           10118     -5.9     Noise - Residential              680            1007
+2024-09-14     Sat     10772            8865      5.8     Noise - Residential             2741            1469
+2024-02-20     Tue      8593            9587     -5.8         Illegal Parking             1133            1255
+2024-02-08     Thu      8848            9686     -5.7          Heat/Hot Water              858            1494
+2024-05-15     Wed      8088            9383     -5.6          Heat/Hot Water              180             559
+2024-06-08     Sat      9767            8106      5.6 Noise - Street/Sidewalk             1418             618
+2024-09-15     Sun     14586            9018      5.5     Noise - Residential             6559            1529
+2024-09-16     Mon     12977            9959      5.5     Noise - Residential             2927             798
+2024-04-12     Fri      7344            8835     -5.3          Heat/Hot Water                0             792
+2024-06-01     Sat      9983            8053      5.3 Noise - Street/Sidewalk             1340             486
+2024-06-15     Sat      9712            8149      5.2 Noise - Street/Sidewalk             1322             758
+2024-10-16     Wed     11162            9407      5.2          Heat/Hot Water             2333             152
+2024-10-25     Fri      9224           10004     -5.0 Noise - Street/Sidewalk              510             701
+2024-11-19     Tue     14551           10097      4.9     Noise - Residential             3654            1062
+2023-07-05     Wed     11643            8974      4.9       Illegal Fireworks             1173              22
+2023-04-14     Fri      9520            7941      4.8 Noise - Street/Sidewalk             1069             191
+2024-09-23     Mon     13362           10211      4.6     Noise - Residential             4177            1092
+2024-11-20     Wed     13824            9691      4.6     Noise - Residential             3860             721 
+
+=== a05_backlog: 731 rows, 3.7s
+       day  created  closed open_backlog
+2023-01-01     6209    3938         2271
+2023-01-02     6680    3524         5427
+2023-01-03     8255    5083         8599
+2023-01-04     8462    5906        11155
+2023-01-05     8414    6060        13509
+2023-01-06     7965    5957        15517
+2023-01-07     7075    4911        17681
+2023-01-08     6759    4725        19715
+2023-01-09     8589    6967        21337
+2023-01-10     8550    7237        22650
+2023-01-11     8612    7516        23746
+2023-01-12     8092    6988        24850
+2023-01-13     7790    6672        25968
+2023-01-14     7166    5445        27689
+2023-01-15     6835    4952        29572
+2023-01-16     7053    4855        31770
+2023-01-17     9287    8533        32524
+2023-01-18     8530    8763        32291
+2023-01-19     7986    7743        32534
+2023-01-20     8127    7284        33377
+2023-01-21     6699    5081        34995
+2023-01-22     6449    5247        36197
+2023-01-23     7987    7425        36759
+2023-01-24     8851    7436        38174
+2023-01-25     7863    7621        38416
+2023-01-26     8940    7904        39452
+2023-01-27     8178    7402        40228
+2023-01-28     6936    5720        41444
+2023-01-29     6998    6128        42314
+2023-01-30     8455    7778        42991
+2023-01-31     8381    8370        43002
+2023-02-01     8687    8044        43645
+2023-02-02     9077    7759        44963
+2023-02-03     9859    8032        46790
+2023-02-04    10925    6411        51304
+2023-02-05     7868    6791        52381
+2023-02-06     8847    9773        51455
+2023-02-07     8703    8895        51263
+2023-02-08     8309    9341        50231
+2023-02-09     8232    7892        50571 
+
+=== a06_agency_performance: 24 rows, 12.4s
+agency  year  requests median_hours p90_hours pct_closed_7d pct_instant_close median_change_vs_prev_year
+   TLC  2024     37789       1736.1    4037.3          18.9               0.0                      299.9
+   EDC  2024     28686        840.7    3774.0           2.7               0.0                      -34.9
+   DPR  2024    138406        620.0    8865.4          35.7               0.1                     -378.3
+   DOB  2024    102817        371.8    5440.5          41.9              11.1                       93.6
+  DCWP  2024     19976         92.5     783.4          54.9               0.0                       53.1
+   HPD  2024    733927         92.5     858.4          63.3               0.1                      -13.7
+   DOT  2024    204806         46.2     405.9          74.6               3.0                        5.0
+  DSNY  2024    306156         30.3     205.1          87.7               0.0                      -16.3
+   DEP  2024    192498         25.5     312.3          81.7               5.5                        4.1
+ DOHMH  2024     90567         24.0    4599.5          62.7              32.1                        7.3
+   DHS  2024     51990          4.8     395.6          84.2               0.0                       -2.0
+  NYPD  2024   1548070          1.1       6.5         100.0               0.5                        0.3
+   TLC  2023     35814       1436.2    2747.7          22.2               0.1                       None
+   DPR  2023    127794        998.2   15576.6          31.5               0.2                       None
+   EDC  2023     59127        875.6    3527.6           0.0               0.0                       None
+   DOB  2023    100958        278.2    3176.5          44.7              12.5                       None
+   HPD  2023    686947        106.2    1226.4          58.8               0.1                       None
+  DSNY  2023    302029         46.6     287.2          83.1               0.0                       None
+   DOT  2023    193947         41.1     454.1          74.3               6.4                       None
+  DCWP  2023     20927         39.3     757.2          77.3               0.0                       None
+   DEP  2023    170274         21.4     191.3          87.0               3.4                       None
+ DOHMH  2023     85189         16.7   10473.0          66.7              36.8                       None
+   DHS  2023     47627          6.8     133.5          92.4               0.0                       None
+  NYPD  2023   1392519          0.8       4.2         100.0               0.5                       None 
+
+=== a07_slowest_types: 30 rows, 14.7s
+                    category  rank_in_category agency                          complaint_type  closed median_hours category_median_hours pct_closed_7d
+    Buildings & construction                 1    DOB                            Building/Use   20948       2373.9                 371.8          14.7
+    Buildings & construction                 2    DOB                                Elevator   20864        727.7                 371.8          20.7
+    Buildings & construction                 3    DOB Special Projects Inspection Team (Spit)    4451        588.4                 371.8          30.6
+        Health & food safety                 1  DOHMH                                Day Care    1536       4586.7                  24.0           0.0
+        Health & food safety                 2  DOHMH                      Mobile Food Vendor    6699       4484.1                  24.0           0.0
+        Health & food safety                 3  DOHMH                      Food Establishment   12512       3207.8                  24.0           0.0
+            Heat & hot water                 1    HPD                          Heat/Hot Water  261783         36.4                  36.4          99.8
+          Housing conditions                 1    HPD                        Outside Building    1299        326.3                 207.9          30.2
+          Housing conditions                 2    HPD                                Elevator    1680        315.0                 207.9          33.1
+          Housing conditions                 3    HPD                               Appliance   22552        313.3                 207.9          32.7
+                       Noise                 1    EDC                      Noise - Helicopter   24876        840.7                   0.9           2.7
+                       Noise                 2    DEP                                   Noise   55487         67.8                   0.9          78.6
+                       Noise                 3   NYPD                     Noise - Residential  379251          0.9                   0.9         100.0
+                       Other                 1    DOE                      School Maintenance    1751        595.9                 110.4          34.6
+                       Other                 2   DCWP                      Consumer Complaint   19258         92.5                 110.4          54.9
+               Parks & trees                 1    DPR                        New Tree Request   20952       8143.0                 620.0           0.3
+               Parks & trees                 2    DPR           Root/Sewer/Sidewalk Condition    9884       2938.2                 620.0           5.5
+               Parks & trees                 3    DPR                 Overgrown Tree/Branches   17771        886.0                 620.0          35.0
+Public safety & homelessness                 1    DHS                              Encampment   12424         36.5                   0.8          69.6
+Public safety & homelessness                 2   NYPD                            Animal-Abuse    9655          1.5                   0.8         100.0
+Public safety & homelessness                 3   NYPD                                Drinking    4465          1.0                   0.8         100.0
+    Sanitation & environment                 1   DSNY                           Lot Condition    1835       4624.9                  39.9           8.9
+    Sanitation & environment                 2   DSNY                                Graffiti   21648        377.0                  39.9          33.8
+    Sanitation & environment                 3   DSNY  Sanitation Worker Or Vehicle Complaint    2769         93.4                  39.9          77.0
+    Streets & infrastructure                 1    DOT                          Curb Condition    7041        262.0                  25.1          20.7
+    Streets & infrastructure                 2    DOT                      Sidewalk Condition   25154        187.2                  25.1          46.2
+    Streets & infrastructure                 3    DOT                  Street Light Condition   28979        141.8                  25.1          56.2
+          Vehicles & parking                 1    TLC                          Taxi Complaint    6532       2102.4                   1.8           0.5
+          Vehicles & parking                 2    TLC              For Hire Vehicle Complaint   21521       2046.5                   1.8           1.2
+          Vehicles & parking                 3    DOT                    Broken Parking Meter    2611        163.4                   1.8          51.7 
+
+=== a08_equity_volume: 60 rows, 1.3s
+ income_quintile  min_income  max_income  residents                 category requests requests_per_1000_residents
+               1       26400       52569    1674179           All categories   756182                       451.7
+               2       52658       68006    1773918           All categories   703071                       396.3
+               3       68831       82904    1709539           All categories   641745                       375.4
+               4       83344      103436    1750097           All categories   622685                       355.8
+               5      103995      250001    1772797           All categories   691384                       390.0
+               1       26400       52569    1674179 Buildings & construction    20434                        12.2
+               2       52658       68006    1773918 Buildings & construction    19861                        11.2
+               3       68831       82904    1709539 Buildings & construction    18714                        10.9
+               4       83344      103436    1750097 Buildings & construction    23231                        13.3
+               5      103995      250001    1772797 Buildings & construction    19977                        11.3
+               1       26400       52569    1674179     Health & food safety    17302                        10.3
+               2       52658       68006    1773918     Health & food safety    14959                         8.4
+               3       68831       82904    1709539     Health & food safety    15368                         9.0
+               4       83344      103436    1750097     Health & food safety    17189                         9.8
+               5      103995      250001    1772797     Health & food safety    25117                        14.2
+               1       26400       52569    1674179         Heat & hot water    96453                        57.6
+               2       52658       68006    1773918         Heat & hot water    64176                        36.2
+               3       68831       82904    1709539         Heat & hot water    52372                        30.6
+               4       83344      103436    1750097         Heat & hot water    25179                        14.4
+               5      103995      250001    1772797         Heat & hot water    26531                        15.0
+               1       26400       52569    1674179       Housing conditions   186544                       111.4
+               2       52658       68006    1773918       Housing conditions   108260                        61.0
+               3       68831       82904    1709539       Housing conditions    86630                        50.7
+               4       83344      103436    1750097       Housing conditions    45861                        26.2
+               5      103995      250001    1772797       Housing conditions    41791                        23.6
+               1       26400       52569    1674179                    Noise   185157                       110.6
+               2       52658       68006    1773918                    Noise   188751                       106.4
+               3       68831       82904    1709539                    Noise   130749                        76.5
+               4       83344      103436    1750097                    Noise   106877                        61.1
+               5      103995      250001    1772797                    Noise   141042                        79.6
+               1       26400       52569    1674179                    Other     4069                         2.4
+               2       52658       68006    1773918                    Other     4361                         2.5
+               3       68831       82904    1709539                    Other     3806                         2.2
+               4       83344      103436    1750097                    Other     3587                         2.0
+               5      103995      250001    1772797                    Other     5647                         3.2
+               1       26400       52569    1674179            Parks & trees    14976                         8.9
+               2       52658       68006    1773918            Parks & trees    22161                        12.5
+               3       68831       82904    1709539            Parks & trees    25556                        14.9
+               4       83344      103436    1750097            Parks & trees    41588                        23.8
+               5      103995      250001    1772797            Parks & trees    33918                        19.1 
+
+=== a09_equity_resolution: 5 rows, 19.9s
+ income_quintile  requests closed_only_median_hours raw_pct_closed_24h mix_adjusted_pct_closed_24h raw_pct_closed_7d mix_adjusted_pct_closed_7d raw_pct_closed_30d mix_adjusted_pct_closed_30d  types_in_standard pct_of_requests_covered
+               1   1456196                     16.8               53.5                        58.5              77.9                       79.3               90.9                        89.7                138                    99.8
+               2   1319556                      7.6               60.0                        58.2              81.4                       79.1               91.5                        89.5                138                    99.8
+               3   1230650                      5.8               60.9                        58.8              81.7                       79.4               90.7                        89.1                138                    99.8
+               4   1222211                      6.9               61.3                        58.6              80.1                       79.4               88.2                        88.9                138                    99.8
+               5   1360296                      5.2               58.0                        58.6              75.6                       78.6               85.1                        88.9                138                    99.8 
+
+=== a10_heat_by_quintile: 5 rows, 1.6s
+ income_quintile  heat_requests per_1000_residents median_hours p90_hours pct_closed_3d
+               1          90938               54.3         34.2      74.5          88.2
+               2          61446               34.6         37.0      79.0          85.5
+               3          50155               29.3         36.2      78.8          85.6
+               4          23976               13.7         38.2      79.6          84.6
+               5          24855               14.0         42.5      84.9          81.3 
+
+=== a11_noise_hour_weekday: 168 rows, 1.8s
+ iso_dow weekday  hour  requests
+       1  Monday     0      9591
+       1  Monday     1      6210
+       1  Monday     2      4073
+       1  Monday     3      3027
+       1  Monday     4      2520
+       1  Monday     5      2239
+       1  Monday     6      2210
+       1  Monday     7      2421
+       1  Monday     8      2580
+       1  Monday     9      2592
+       1  Monday    10      2949
+       1  Monday    11      2865
+       1  Monday    12      2835
+       1  Monday    13      2796
+       1  Monday    14      3107
+       1  Monday    15      3375
+       1  Monday    16      3539
+       1  Monday    17      3929
+       1  Monday    18      4365
+       1  Monday    19      5115
+       1  Monday    20      5659
+       1  Monday    21      6880
+       1  Monday    22      8508
+       1  Monday    23      7550
+       2 Tuesday     0      5793
+       2 Tuesday     1      3718
+       2 Tuesday     2      2567
+       2 Tuesday     3      1956
+       2 Tuesday     4      1574
+       2 Tuesday     5      1348
+       2 Tuesday     6      1866
+       2 Tuesday     7      1970
+       2 Tuesday     8      1960
+       2 Tuesday     9      2261
+       2 Tuesday    10      2319
+       2 Tuesday    11      2498
+       2 Tuesday    12      2491
+       2 Tuesday    13      2512
+       2 Tuesday    14      2611
+       2 Tuesday    15      2974 
+
+=== a12_channel_shift: 60 rows, 1.7s
+ year       borough channel  requests pct_within_year_borough
+ 2023         BRONX  ONLINE    249645                    39.8
+ 2023         BRONX   PHONE    229649                    36.6
+ 2023         BRONX  MOBILE    109977                    17.5
+ 2023         BRONX UNKNOWN     38483                     6.1
+ 2023         BRONX   OTHER        30                     0.0
+ 2023      BROOKLYN  ONLINE    415248                    41.5
+ 2023      BROOKLYN   PHONE    304499                    30.4
+ 2023      BROOKLYN  MOBILE    198248                    19.8
+ 2023      BROOKLYN UNKNOWN     82773                     8.3
+ 2023      BROOKLYN   OTHER        91                     0.0
+ 2023     MANHATTAN  ONLINE    341938                    49.9
+ 2023     MANHATTAN   PHONE    153957                    22.5
+ 2023     MANHATTAN  MOBILE    141006                    20.6
+ 2023     MANHATTAN UNKNOWN     48417                     7.1
+ 2023     MANHATTAN   OTHER        32                     0.0
+ 2023        QUEENS  ONLINE    322204                    41.5
+ 2023        QUEENS   PHONE    235366                    30.3
+ 2023        QUEENS  MOBILE    151338                    19.5
+ 2023        QUEENS UNKNOWN     67650                     8.7
+ 2023        QUEENS   OTHER        86                     0.0
+ 2023 STATEN ISLAND  ONLINE     53581                    41.8
+ 2023 STATEN ISLAND   PHONE     46904                    36.6
+ 2023 STATEN ISLAND UNKNOWN     15475                    12.1
+ 2023 STATEN ISLAND  MOBILE     12116                     9.5
+ 2023 STATEN ISLAND   OTHER        16                     0.0
+ 2023       UNKNOWN  ONLINE      2585                    43.1
+ 2023       UNKNOWN   PHONE      1757                    29.3
+ 2023       UNKNOWN  MOBILE      1132                    18.9
+ 2023       UNKNOWN UNKNOWN       519                     8.7
+ 2023       UNKNOWN   OTHER         1                     0.0
+ 2024         BRONX   PHONE    269214                    36.5
+ 2024         BRONX  ONLINE    245962                    33.3
+ 2024         BRONX  MOBILE    182837                    24.8
+ 2024         BRONX UNKNOWN     40072                     5.4
+ 2024         BRONX   OTHER       420                     0.1
+ 2024      BROOKLYN  ONLINE    412216                    39.4
+ 2024      BROOKLYN   PHONE    322451                    30.9
+ 2024      BROOKLYN  MOBILE    223591                    21.4
+ 2024      BROOKLYN UNKNOWN     86642                     8.3
+ 2024      BROOKLYN   OTHER       269                     0.0 
+
+=== a13_borough_per_capita: 110 rows, 1.6s
+ year       borough                     category  requests per_1000_residents  rank_among_boroughs
+ 2023      Brooklyn     Buildings & construction     35682               13.5                    1
+ 2023         Bronx     Buildings & construction     16854               11.6                    2
+ 2023     Manhattan     Buildings & construction     18784               11.5                    3
+ 2023        Queens     Buildings & construction     24982               10.7                    4
+ 2023 Staten Island     Buildings & construction      4633                9.5                    5
+ 2023     Manhattan         Health & food safety     24488               14.9                    1
+ 2023      Brooklyn         Health & food safety     28456               10.7                    2
+ 2023         Bronx         Health & food safety     11873                8.2                    3
+ 2023        Queens         Health & food safety     16946                7.3                    4
+ 2023 Staten Island         Health & food safety      3251                6.7                    5
+ 2023         Bronx             Heat & hot water     82908               57.3                    1
+ 2023     Manhattan             Heat & hot water     53689               32.8                    2
+ 2023      Brooklyn             Heat & hot water     60699               22.9                    3
+ 2023        Queens             Heat & hot water     31040               13.3                    4
+ 2023 Staten Island             Heat & hot water      2985                6.1                    5
+ 2023         Bronx           Housing conditions    156803              108.4                    1
+ 2023     Manhattan           Housing conditions     94367               57.6                    2
+ 2023      Brooklyn           Housing conditions    137432               51.9                    3
+ 2023        Queens           Housing conditions     55843               24.0                    4
+ 2023 Staten Island           Housing conditions     11144               22.9                    5
+ 2023     Manhattan                        Noise    196788              120.1                    1
+ 2023         Bronx                        Noise    141303               97.7                    2
+ 2023      Brooklyn                        Noise    186929               70.6                    3
+ 2023        Queens                        Noise    145650               62.5                    4
+ 2023 Staten Island                        Noise     15101               31.0                    5
+ 2023     Manhattan                        Other      6561                4.0                    1
+ 2023         Bronx                        Other      3557                2.5                    2
+ 2023      Brooklyn                        Other      6234                2.4                    3
+ 2023        Queens                        Other      5250                2.3                    4
+ 2023 Staten Island                        Other       662                1.4                    5
+ 2023 Staten Island                Parks & trees     11947               24.5                    1
+ 2023        Queens                Parks & trees     41117               17.6                    2
+ 2023      Brooklyn                Parks & trees     45016               17.0                    3
+ 2023     Manhattan                Parks & trees     17702               10.8                    4
+ 2023         Bronx                Parks & trees     11798                8.2                    5
+ 2023     Manhattan Public safety & homelessness     64410               39.3                    1
+ 2023        Queens Public safety & homelessness     39943               17.1                    2
+ 2023      Brooklyn Public safety & homelessness     26418               10.0                    3
+ 2023 Staten Island Public safety & homelessness      3977                8.2                    4
+ 2023         Bronx Public safety & homelessness     11282                7.8                    5 
+
+=== a14_data_quality_by_agency: 13 rows, 1.7s
+agency  requests pct_valid pct_instant pct_open pct_closed_before_open pct_midnight_timestamp pct_missing_zip
+ DOHMH    175756      60.7        34.4     4.88                   0.00                    2.8             0.3
+   DOB    203775      88.1        11.8     0.05                   0.02                    0.0             0.5
+   DOT    398753      92.8         4.7     1.33                   1.19                    0.0             4.9
+   DEP    362772      94.3         4.5     1.14                   0.00                    0.0             0.1
+  NYPD   2940589      99.5         0.5     0.00                   0.01                    0.0             0.6
+   HPD   1420874      99.4         0.1     0.50                   0.02                    0.0             0.0
+   DPR    266200      91.0         0.1     8.89                   0.00                    0.0             0.1
+   TLC     73603      93.0         0.0     6.95                   0.00                    0.0             1.9
+   DHS     99617      52.1         0.0    47.87                   0.00                    0.0            21.2
+   DOE      3150     100.0         0.0     0.00                   0.00                    0.0             3.2
+  DSNY    608185      99.5         0.0     0.50                   0.00                    0.0             1.9
+   EDC     87813      80.2         0.0    19.83                   0.00                    0.0             0.0
+  DCWP     40903      91.2         0.0     8.81                   0.00                    0.0             0.2 
+
+=== a15_km_time_to_close: 9660 rows, 0.1s
+ income_quintile category  hours n_at_risk  closed_in_hour share_still_open
+               1      All      0   1456196           23089          0.98414
+               1      All      1   1433107          339725          0.75085
+               1      All      2   1093382          120150          0.66834
+               1      All      3    973232           56730          0.62938
+               1      All      4    916502           35336          0.60511
+               1      All      5    881166           24700          0.58815
+               1      All      6    856466           18679          0.57533
+               1      All      7    837787           15307          0.56481
+               1      All      8    822480           12791          0.55603
+               1      All      9    809689           11649          0.54803
+               1      All     10    798040           10261          0.54098
+               1      All     11    787779            9315          0.53459
+               1      All     12    778464            8549          0.52872
+               1      All     13    769915            8054          0.52319
+               1      All     14    761861            7745          0.51787
+               1      All     15    754116            7334          0.51283
+               1      All     16    746782            6997          0.50803
+               1      All     17    739785            7104          0.50315
+               1      All     18    732681            7305          0.49813
+               1      All     19    725376            7582          0.49292
+               1      All     20    717794            7960          0.48746
+               1      All     21    709834            8117          0.48188
+               1      All     22    701717            8316          0.47617
+               1      All     23    693401            8415          0.47039
+               1      All     24    684986            8555          0.46452
+               1      All     25    676431            8415          0.45874
+               1      All     26    668016            8030          0.45323
+               1      All     27    659986            7998          0.44773
+               1      All     28    651988            7200          0.44279
+               1      All     29    644788            6763          0.43815
+               1      All     30    638025            6449          0.43372
+               1      All     31    631576            5897          0.42967
+               1      All     32    625679            5173          0.42611
+               1      All     33    620506            5017          0.42267
+               1      All     34    615489            4698          0.41944
+               1      All     35    610791            4255          0.41652
+               1      All     36    606536            4084          0.41372
+               1      All     37    602452            3864          0.41106
+               1      All     38    598588            3776          0.40847
+               1      All     39    594812            3687          0.40594 
+
+=== a16_km_summary: 5 rows, 5.8s
+ income_quintile requests pct_censored  km_median_hours closed_only_median_hours pct_open_after_24h pct_open_after_7d pct_open_after_30d
+               1  1456196         0.79               18                     16.8               46.5              22.1                9.1
+               2  1319556         0.98                9                      7.6               40.0              18.6                8.5
+               3  1230650         1.17                7                      5.8               39.1              18.3                9.3
+               4  1222211         2.13                8                      6.9               38.7              19.9               11.8
+               5  1360296         3.24                8                      5.2               42.0              24.4               14.9 
+
+=== a17_within_type_gap: 104 rows, 3.8s
+agency                complaint_type                     category   n_q1   n_q5 pct_closed_7d_q1 pct_closed_7d_q5 gap_pp gap_ci_low gap_ci_high      verdict median_hours_closed_q1 median_hours_closed_q5  volume_rank
+  NYPD               Illegal Parking           Vehicles & parking 144916 233884            100.0            100.0    0.0        0.0         0.0 no clear gap                    1.1                    0.8            1
+  NYPD           Noise - Residential                        Noise 178427  84162            100.0            100.0    0.0        0.0         0.0 no clear gap                    0.8                    0.5            2
+   HPD                Heat/Hot Water             Heat & hot water 179967  49842             99.2             98.8    0.4        0.3         0.5 no clear gap                   35.6                   43.5            3
+  NYPD       Noise - Street/Sidewalk                        Noise 105850  43696            100.0            100.0    0.0        0.0         0.0 no clear gap                    0.7                    0.5            4
+   HPD          Unsanitary Condition           Housing conditions  89971  23054             37.9             29.2    8.7        8.0         9.4    Q1 faster                  228.0                  319.6            5
+  NYPD              Blocked Driveway           Vehicles & parking  51773  26998            100.0            100.0    0.0        0.0         0.0 no clear gap                    1.4                    1.0            6
+   HPD                      Plumbing           Housing conditions  51841  11962             44.8             46.4   -1.6       -2.6        -0.6    Q1 slower                  198.0                  192.9            7
+  NYPD            Noise - Commercial                        Noise  24749  36524            100.0            100.0    0.0        0.0         0.0 no clear gap                    0.6                    0.5            8
+   HPD                 Paint/Plaster           Housing conditions  50953   9741             47.6             42.2    5.4        4.4         6.5    Q1 faster                  175.9                  211.1            9
+   DEP                         Noise                        Noise  13273  45974             77.4             79.5   -2.1       -2.9        -1.3    Q1 slower                   71.7                   66.4           10
+   DOT              Street Condition     Streets & infrastructure  13814  38373             88.1             89.6   -1.5       -2.2        -0.9    Q1 slower                   27.1                   25.6           11
+   DEP                  Water System     Streets & infrastructure  25399  22453             87.7             89.5   -1.8       -2.4        -1.2    Q1 slower                   11.2                    4.9           12
+  DSNY               Dirty Condition     Sanitation & environment  20177  26327             93.9             93.6    0.3       -0.1         0.8 no clear gap                   25.8                   22.4           13
+  NYPD               Noise - Vehicle                        Noise  26417  19311            100.0            100.0    0.0        0.0         0.0 no clear gap                    0.8                    0.5           14
+   HPD                   Door/Window           Housing conditions  37247   8191             34.4             31.4    3.0        1.8         4.1    Q1 faster                  269.8                  333.2           15
+   HPD                    Water Leak           Housing conditions  35238   7676             36.6             31.0    5.5        4.4         6.7    Q1 faster                  250.8                  336.7           16
+  NYPD             Abandoned Vehicle           Vehicles & parking  26628  15736            100.0            100.0    0.0        0.0         0.1 no clear gap                    1.0                    1.3           17
+ DOHMH                        Rodent         Health & food safety  19001  17871             94.2             92.1    2.1        1.6         2.7    Q1 faster                    0.0                    0.0           18
+   DHS    Homeless Person Assistance Public safety & homelessness   5948  29071             44.6             43.8    0.8       -0.6         2.2 no clear gap                    0.9                    1.1           19
+  NYPD                    Encampment Public safety & homelessness   6318  26478            100.0            100.0    0.0        0.0         0.0 no clear gap                    0.8                    0.6           20
+   DOT      Traffic Signal Condition     Streets & infrastructure  14290  18039             93.7             95.7   -2.0       -2.4        -1.5    Q1 slower                    2.2                    2.1           21
+   TLC    For Hire Vehicle Complaint           Vehicles & parking   3810  28368              1.9              1.7    0.1       -0.3         0.6 no clear gap                 1893.6                 1755.7           22
+   HPD                       General           Housing conditions  24269   6705             30.7             29.1    1.6        0.4         2.9    Q1 faster                  309.4                  349.5           23
+  DSNY             Missed Collection     Sanitation & environment   8922  21676             69.7             72.0   -2.4       -3.5        -1.2    Q1 slower                   98.5                   78.7           24
+   DOB General Construction/Plumbing     Buildings & construction  10740  17998             65.1             64.1    1.0       -0.1         2.1 no clear gap                   37.0                   39.3           25
+  DSNY               Illegal Dumping     Sanitation & environment  14181  13811             71.0             69.7    1.3        0.2         2.3    Q1 faster                   96.6                   79.4           26
+  DSNY             Derelict Vehicles           Vehicles & parking  18391   8535             99.4             98.9    0.5        0.2         0.7 no clear gap                   21.2                   22.1           27
+   HPD                      Electric           Housing conditions  21790   5129             46.8             44.0    2.9        1.4         4.4    Q1 faster                  189.0                  213.4           28
+   HPD               Flooring/Stairs           Housing conditions  22206   4571             37.2             33.4    3.8        2.3         5.3    Q1 faster                  243.0                  284.4           29
+  NYPD   Non-Emergency Police Matter Public safety & homelessness   9179  15780            100.0            100.0    0.0        0.0         0.0 no clear gap                    0.8                    0.4           30
+  DSNY            Vendor Enforcement     Sanitation & environment   2638  21202             99.9             99.9    0.0       -0.2         0.1 no clear gap                    1.5                    1.5           31
+   DOT        Street Light Condition     Streets & infrastructure   9780  12951             62.4             65.2   -2.8       -4.0        -1.5    Q1 slower                   94.1                   68.3           32
+   HPD                     Appliance           Housing conditions  19375   3310             29.3             25.5    3.8        2.2         5.4    Q1 faster                  339.0                  391.3           33
+  NYPD                 Drug Activity Public safety & homelessness   3103  19249            100.0            100.0    0.0        0.0         0.0 no clear gap                    1.0                    0.3           34
+   DPR       Maintenance Or Facility                Parks & trees   9105  12822             38.5             31.9    6.5        5.3         7.8    Q1 faster                  255.8                  484.8           35
+   DOB                      Elevator     Buildings & construction  17309   4279             17.4             22.5   -5.1       -6.5        -3.7    Q1 slower                  800.7                  686.5           36
+  DCWP            Consumer Complaint                        Other   7567  10927             61.7             57.8    3.9        2.5         5.4    Q1 faster                   49.6                   64.0           37
+   DOT            Sidewalk Condition     Streets & infrastructure   5313  12729             42.2             42.9   -0.7       -2.3         0.9 no clear gap                  195.2                  193.1           38
+   DPR              New Tree Request                Parks & trees   4868  12879              1.3              1.5   -0.3       -0.6         0.1 no clear gap                 8337.0                 8153.7           39
+   DPR                  Damaged Tree                Parks & trees   4270  12229             55.3             46.5    8.8        7.0        10.5    Q1 faster                   72.2                  141.1           40 
+
