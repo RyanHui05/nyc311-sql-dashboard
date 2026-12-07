@@ -17,6 +17,10 @@ needs is in `bi/`, written by `src/05_build_dashboard.py` straight from the SQL 
 
 All closure counts treat still-open requests as **not closed**, so the rates match the HTML version.
 
+For Tableau Public's in-browser editor, `bi/nyc311_tableau.xlsx` (from `src/07_tableau_workbook.py`) holds the same
+tables in one file, pre-joined: borough population on the weekly sheet, ZIP population and income on the ZIP
+sheet, and quintiles labelled "Q1 lowest income" to "Q5 highest income". With it, skip the relationships in step 1.
+
 ## Tableau Public (free)
 
 Tableau Public needs a free account at public.tableau.com, and publishing makes the workbook public. Ryan should create the account and publish it himself.
