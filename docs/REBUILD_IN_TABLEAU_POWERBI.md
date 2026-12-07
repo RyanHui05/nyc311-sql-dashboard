@@ -53,7 +53,10 @@ Tableau Public needs a free account at public.tableau.com, and publishing makes 
 
 ## Power BI Desktop (free, Windows)
 
-Publishing to the web from Power BI needs a work or school account. Ryan can share the `.pbix` file instead, or a PDF export.
+A finished version is already in `powerbi/` (`NYC311.pbix`, its PDF export, and the `NYC311.pbip` project written
+by `src/08_powerbi_project.py`). The steps below are for building one by hand.
+
+Publishing to the web from Power BI needs a work or school account, so share the `.pbix` file or the PDF export instead.
 
 1. **Get data → Text/CSV** for the four `bi/` files and the three `outputs/` files.
 2. **Model view.** Make these relationships, all single-direction from the dimension to the fact:

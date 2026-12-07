@@ -1,0 +1,181 @@
+{
+  "config": "{\"version\": \"5.59\", \"themeCollection\": {\"customTheme\": {\"name\": \"NYC311Theme.json\", \"version\": \"5.59\", \"type\": 1}}, \"activeSectionIndex\": 0, \"linguisticSchemaSyncVersion\": 0, \"objects\": {\"outspacePane\": [{\"properties\": {\"expanded\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "name": "RegisteredResources",
+        "type": 1,
+        "disabled": false,
+        "items": [
+          {
+            "type": 201,
+            "path": "NYC311Theme.json",
+            "name": "NYC311Theme.json"
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "Overview",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 800,
+      "ordinal": 0,
+      "filters": "[]",
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 6,
+          "z": 1000,
+          "width": 1240,
+          "height": 72,
+          "config": "{\"name\": \"v01\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 6, \"z\": 1000, \"width\": 1240, \"height\": 72}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"NYC 311 Service Requests, 2023-2024\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\", \"color\": \"#252423\"}}]}, {\"textRuns\": [{\"value\": \"6.7 million requests from NYC Open Data. The filters apply to every chart on this page.\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#605E5C\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 84,
+          "z": 2000,
+          "width": 300,
+          "height": 56,
+          "config": "{\"name\": \"v02\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 84, \"z\": 2000, \"width\": 300, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Weekly.year\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Weekly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"year\"}, \"Name\": \"Weekly.year\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Year'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}], \"selection\": [{\"properties\": {\"selectAllCheckboxEnabled\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 340,
+          "y": 84,
+          "z": 3000,
+          "width": 300,
+          "height": 56,
+          "config": "{\"name\": \"v03\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 340, \"y\": 84, \"z\": 3000, \"width\": 300, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Borough.Borough name\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Borough\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Borough name\"}, \"Name\": \"Borough.Borough name\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Borough'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}], \"selection\": [{\"properties\": {\"selectAllCheckboxEnabled\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 660,
+          "y": 84,
+          "z": 4000,
+          "width": 300,
+          "height": 56,
+          "config": "{\"name\": \"v04\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 84, \"z\": 4000, \"width\": 300, \"height\": 56}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"Weekly.category\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Weekly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"category\"}, \"Name\": \"Weekly.category\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Category'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}], \"selection\": [{\"properties\": {\"selectAllCheckboxEnabled\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 150,
+          "z": 5000,
+          "width": 300,
+          "height": 88,
+          "config": "{\"name\": \"v05\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 150, \"z\": 5000, \"width\": 300, \"height\": 88}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Weekly.Requests\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Weekly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Requests\"}, \"Name\": \"Weekly.Requests\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"24D\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E3D7E'\"}}}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Requests'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F3F7FC'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 340,
+          "y": 150,
+          "z": 6000,
+          "width": 300,
+          "height": 88,
+          "config": "{\"name\": \"v06\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 340, \"y\": 150, \"z\": 6000, \"width\": 300, \"height\": 88}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Weekly.Closed in 24 h %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Weekly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Closed in 24 h %\"}, \"Name\": \"Weekly.Closed in 24 h %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"24D\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E3D7E'\"}}}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Closed within 24 hours'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F3F7FC'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 660,
+          "y": 150,
+          "z": 7000,
+          "width": 300,
+          "height": 88,
+          "config": "{\"name\": \"v07\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 150, \"z\": 7000, \"width\": 300, \"height\": 88}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Weekly.Closed in 7 days %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Weekly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Closed in 7 days %\"}, \"Name\": \"Weekly.Closed in 7 days %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"24D\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E3D7E'\"}}}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Closed within 7 days'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F3F7FC'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 980,
+          "y": 150,
+          "z": 8000,
+          "width": 280,
+          "height": 88,
+          "config": "{\"name\": \"v08\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 980, \"y\": 150, \"z\": 8000, \"width\": 280, \"height\": 88}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"Weekly.Still open %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Weekly\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Still open %\"}, \"Name\": \"Weekly.Still open %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"24D\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E3D7E'\"}}}}}, \"labelDisplayUnits\": {\"expr\": {\"Literal\": {\"Value\": \"1D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Still open'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"11D\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F3F7FC'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 250,
+          "z": 9000,
+          "width": 1240,
+          "height": 210,
+          "config": "{\"name\": \"v09\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 250, \"z\": 9000, \"width\": 1240, \"height\": 210}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Weekly.week_start\", \"active\": true}], \"Y\": [{\"queryRef\": \"Weekly.Requests (full weeks)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Weekly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_start\"}, \"Name\": \"Weekly.week_start\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Requests (full weeks)\"}, \"Name\": \"Weekly.Requests (full weeks)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryAxis\": [{\"properties\": {\"axisType\": {\"expr\": {\"Literal\": {\"Value\": \"'Scalar'\"}}}, \"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"valueAxis\": [{\"properties\": {\"start\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}, \"gridlineColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#E7E7E7'\"}}}}}, \"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"lineStyles\": [{\"properties\": {\"strokeWidth\": {\"expr\": {\"Literal\": {\"Value\": \"2L\"}}}}}], \"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257DE0'\"}}}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Weekly requests (partial first and last weeks left out)'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 470,
+          "z": 10000,
+          "width": 640,
+          "height": 310,
+          "config": "{\"name\": \"v10\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 470, \"z\": 10000, \"width\": 640, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Weekly.category\", \"active\": true}], \"Y\": [{\"queryRef\": \"Weekly.Requests\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Weekly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"category\"}, \"Name\": \"Weekly.category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Requests\"}, \"Name\": \"Weekly.Requests\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Requests\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"labelPrecision\": {\"expr\": {\"Literal\": {\"Value\": \"1L\"}}}}}], \"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"valueAxis\": [{\"properties\": {\"gridlineColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#E7E7E7'\"}}}}}}}], \"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257DE0'\"}}}}}}, \"selector\": {\"metadata\": \"Weekly.Requests\"}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Requests by category'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 680,
+          "y": 470,
+          "z": 11000,
+          "width": 580,
+          "height": 310,
+          "config": "{\"name\": \"v11\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 680, \"y\": 470, \"z\": 11000, \"width\": 580, \"height\": 310}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Borough.Borough name\", \"active\": true}], \"Y\": [{\"queryRef\": \"Weekly.Requests per 1,000 residents a year\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Borough\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"Weekly\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Borough name\"}, \"Name\": \"Borough.Borough name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Requests per 1,000 residents a year\"}, \"Name\": \"Weekly.Requests per 1,000 residents a year\"}], \"OrderBy\": [{\"Direction\": 2, \"Expression\": {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Requests per 1,000 residents a year\"}}}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"labelPrecision\": {\"expr\": {\"Literal\": {\"Value\": \"1L\"}}}}}], \"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"valueAxis\": [{\"properties\": {\"gridlineColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#E7E7E7'\"}}}}}}}], \"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257DE0'\"}}}}}}, \"selector\": {\"metadata\": \"Weekly.Requests per 1,000 residents a year\"}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Requests per 1,000 residents a year, by borough'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "Income and closing time",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 800,
+      "ordinal": 1,
+      "filters": "[]",
+      "config": "{}",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 6,
+          "z": 12000,
+          "width": 1240,
+          "height": 72,
+          "config": "{\"name\": \"v12\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 6, \"z\": 12000, \"width\": 1240, \"height\": 72}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Do lower-income areas wait longer?\", \"textStyle\": {\"fontSize\": \"20pt\", \"fontWeight\": \"bold\", \"color\": \"#252423\"}}]}, {\"textRuns\": [{\"value\": \"ZIP codes grouped into income fifths by median household income (Census ACS 2018-2022).\", \"textStyle\": {\"fontSize\": \"11pt\", \"color\": \"#605E5C\"}}]}]}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 84,
+          "z": 13000,
+          "width": 620,
+          "height": 430,
+          "config": "{\"name\": \"v13\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 84, \"z\": 13000, \"width\": 620, \"height\": 430}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Income group.Income group\", \"active\": true}], \"Y\": [{\"queryRef\": \"Income group.Raw share\"}, {\"queryRef\": \"Income group.Share adjusted for complaint mix\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Income group\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Income group\"}, \"Name\": \"Income group.Income group\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Raw share\"}, \"Name\": \"Income group.Raw share\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Share adjusted for complaint mix\"}, \"Name\": \"Income group.Share adjusted for complaint mix\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"labelPrecision\": {\"expr\": {\"Literal\": {\"Value\": \"1L\"}}}}}], \"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Top'\"}}}}}], \"valueAxis\": [{\"properties\": {\"gridlineColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#E7E7E7'\"}}}}}}}], \"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257DE0'\"}}}}}}, \"selector\": {\"metadata\": \"Income group.Raw share\"}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#E8833A'\"}}}}}}, \"selector\": {\"metadata\": \"Income group.Share adjusted for complaint mix\"}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Closed within 24 hours: raw vs adjusted for complaint mix'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 660,
+          "y": 84,
+          "z": 14000,
+          "width": 600,
+          "height": 430,
+          "config": "{\"name\": \"v14\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 660, \"y\": 84, \"z\": 14000, \"width\": 600, \"height\": 430}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"Time to close.Hours since opened\", \"active\": true}], \"Y\": [{\"queryRef\": \"Time to close.Still open\"}], \"Series\": [{\"queryRef\": \"Time to close.Income group\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"Time to close\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Hours since opened\"}, \"Name\": \"Time to close.Hours since opened\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Still open\"}, \"Name\": \"Time to close.Still open\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"Income group\"}, \"Name\": \"Time to close.Income group\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"categoryAxis\": [{\"properties\": {\"axisType\": {\"expr\": {\"Literal\": {\"Value\": \"'Scalar'\"}}}, \"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}}}], \"valueAxis\": [{\"properties\": {\"start\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}, \"gridlineColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#E7E7E7'\"}}}}}, \"showAxisTitle\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}], \"lineStyles\": [{\"properties\": {\"strokeWidth\": {\"expr\": {\"Literal\": {\"Value\": \"2L\"}}}}}], \"legend\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"position\": {\"expr\": {\"Literal\": {\"Value\": \"'Right'\"}}}}}], \"dataPoint\": [{\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#84B9F3'\"}}}}}}, \"selector\": {\"data\": [{\"scopeId\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Time to close\"}}, \"Property\": \"Income group\"}}, \"Right\": {\"Literal\": {\"Value\": \"'Q1 lowest income'\"}}}}}]}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#519CED'\"}}}}}}, \"selector\": {\"data\": [{\"scopeId\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Time to close\"}}, \"Property\": \"Income group\"}}, \"Right\": {\"Literal\": {\"Value\": \"'Q2'\"}}}}}]}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#257DE0'\"}}}}}}, \"selector\": {\"data\": [{\"scopeId\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Time to close\"}}, \"Property\": \"Income group\"}}, \"Right\": {\"Literal\": {\"Value\": \"'Q3'\"}}}}}]}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#1B64BE'\"}}}}}}, \"selector\": {\"data\": [{\"scopeId\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Time to close\"}}, \"Property\": \"Income group\"}}, \"Right\": {\"Literal\": {\"Value\": \"'Q4'\"}}}}}]}}, {\"properties\": {\"fill\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0E3D7E'\"}}}}}}, \"selector\": {\"data\": [{\"scopeId\": {\"Comparison\": {\"ComparisonKind\": 0, \"Left\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Entity\": \"Time to close\"}}, \"Property\": \"Income group\"}}, \"Right\": {\"Literal\": {\"Value\": \"'Q5 highest income'\"}}}}}]}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'How long requests stay open (Kaplan-Meier, first 30 days)'\"}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#252423'\"}}}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 530,
+          "z": 15000,
+          "width": 1240,
+          "height": 250,
+          "config": "{\"name\": \"v15\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 20, \"y\": 530, \"z\": 15000, \"width\": 1240, \"height\": 250}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"What it shows. \", \"textStyle\": {\"fontSize\": \"12pt\", \"color\": \"#252423\", \"fontWeight\": \"bold\"}}, {\"value\": \"As filed, requests from the lowest-income fifth of ZIP codes were less likely to close within 24 hours (53.5%) than the highest-income fifth (58.0%). Lower-income areas file far more heat and hot-water complaints, which take longer. Giving every group the same citywide mix of 138 complaint types brings them to 58.5% and 58.6%: the gap comes from which complaints are filed, not from how the same complaint is handled.\", \"textStyle\": {\"fontSize\": \"12pt\", \"color\": \"#252423\"}}]}, {\"textRuns\": [{\"value\": \"Notes. \", \"textStyle\": {\"fontSize\": \"12pt\", \"color\": \"#252423\", \"fontWeight\": \"bold\"}}, {\"value\": \"Still-open requests count as not closed. The survival curve keeps open requests as censored instead of dropping them. Income is by area, not by the person who called, and this shows association, not cause. The filters on the first page do not apply to this page. Data: NYC Open Data 311 Service Requests; source code and SQL: github.com/RyanHui05/nyc311-sql-dashboard.\", \"textStyle\": {\"fontSize\": \"12pt\", \"color\": \"#252423\"}}]}]}}]}}}",
+          "filters": "[]"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # NYC 311: how fast are requests closed, and is it the same in every neighbourhood?
 
-**PostgreSQL · SQL (CTEs, window functions, LATERAL, GROUPING SETS, materialized view) · Python · HTML dashboard · Tableau**
+**PostgreSQL · SQL (CTEs, window functions, LATERAL, GROUPING SETS, materialized view) · Python · HTML dashboard · Tableau · Power BI (DAX)**
 
 **Live Tableau Public dashboard:** [NYC 311 Service Requests 2023-2024](https://public.tableau.com/app/profile/ryan.hui1274/viz/NYC311ServiceRequests2023-2024/NYC311dashboard)
 
@@ -57,6 +57,7 @@ standardised mix) is the fair test, and at that level this data shows no consist
 | 5. Analyse | 17 analysis queries | `sql/analysis/` |
 | 6. Dashboard | Extracts to `bi/`, one self-contained HTML page (no internet needed) | `src/05_build_dashboard.py`, `dashboard/index.html` |
 | 7. Performance | `EXPLAIN ANALYZE` timings, index check | `src/06_performance.py`, `docs/PERFORMANCE.md` |
+| 8. BI tools | Tableau workbook data and the Power BI project | `src/07_tableau_workbook.py`, `src/08_powerbi_project.py`, `powerbi/` |
 
 **Choices that matter for the answer:**
 
@@ -121,7 +122,30 @@ A Tableau Public version is live
 key figures, weekly requests, requests by category, raw vs adjusted 24-hour closure by income quintile, and
 how long requests stay open, with year, borough and category filters. It is built from `bi/nyc311_tableau.xlsx`.
 
-A full-page screenshot is in `docs/dashboard_screenshot.png`. To rebuild it in Tableau Public or Power BI, see
+### Power BI report
+
+`powerbi/NYC311.pbix` is a two-page Power BI report built from the same extracts (PDF export:
+[`powerbi/NYC311.pdf`](powerbi/NYC311.pdf)).
+
+- **Overview:** year, borough and category slicers; cards for requests and the 24-hour, 7-day and still-open
+  shares; weekly requests; requests by category; and requests per 1,000 residents a year by borough.
+- **Income and closing time:** the raw vs complaint-mix-adjusted 24-hour closure rate by income fifth, and the
+  Kaplan-Meier curves of how long requests stay open.
+- **Model:** a star schema (a borough dimension related one-to-many to the weekly fact table), Power Query
+  sources behind a `DataFolder` parameter, and DAX measures such as
+  `Closed in 24 h % = DIVIDE ( SUM ( Weekly[closed_24h] ), [Requests] )` and a per-capita rate that divides by the
+  number of years selected.
+- **Source as text:** `powerbi/NYC311.pbip` is the same report as a Power BI Project (`model.bim` and
+  `report.json`), written by `src/08_powerbi_project.py`, so the model and layout can be reviewed in a diff.
+  To open it, set the `DataFolder` parameter to your copy of this repo and refresh.
+
+The report's totals match the HTML and Tableau versions: 6,682,320 requests, 58.4% closed within 24 hours, 79.0%
+within 7 days and 1.9% still open (2023 alone: 3,224,723 requests and 57.6%).
+
+![Power BI overview page](docs/powerbi_overview.png)
+![Power BI income page](docs/powerbi_income.png)
+
+A full-page screenshot of the HTML dashboard is in `docs/dashboard_screenshot.png`. To rebuild it in Tableau Public or Power BI by hand, see
 [docs/REBUILD_IN_TABLEAU_POWERBI.md](docs/REBUILD_IN_TABLEAU_POWERBI.md); the CSV extracts are in `bi/`.
 
 ## Reproduce
@@ -140,6 +164,8 @@ python src/03_build_and_test.py          # builds the schema and runs the 10 tes
 python src/04_run_analysis.py
 python src/05_build_dashboard.py
 python src/06_performance.py
+python src/07_tableau_workbook.py
+python src/08_powerbi_project.py          # then open powerbi/NYC311.pbip in Power BI Desktop and refresh
 ```
 
 To use an existing PostgreSQL server, set `NYC311_DSN`, e.g.

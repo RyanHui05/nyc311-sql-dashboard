@@ -1,0 +1,446 @@
+{
+  "name": "NYC311",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Weekly",
+        "description": "Requests per year x ISO week x borough x category (bi/e01_weekly_cube.csv). Still-open requests count as not closed.",
+        "columns": [
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none",
+            "lineageTag": "22df1cbb-ed9d-5188-b8f5-c0171ffcceb5"
+          },
+          {
+            "name": "week_start",
+            "dataType": "dateTime",
+            "sourceColumn": "week_start",
+            "summarizeBy": "none",
+            "lineageTag": "4ef8bc02-96ef-5e0e-a9ea-a531237eb042",
+            "formatString": "d mmm yyyy"
+          },
+          {
+            "name": "borough",
+            "dataType": "string",
+            "sourceColumn": "borough",
+            "summarizeBy": "none",
+            "lineageTag": "2c7ecaf2-21e5-5d52-9cc7-2d374f8a14e3",
+            "isHidden": true
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none",
+            "lineageTag": "fce46485-cb96-5744-86c7-55549bfddd40"
+          },
+          {
+            "name": "request_count",
+            "dataType": "int64",
+            "sourceColumn": "requests",
+            "summarizeBy": "none",
+            "lineageTag": "e550282e-7ddd-54a5-867b-89ee0395bd20",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "closed_24h",
+            "dataType": "int64",
+            "sourceColumn": "closed_24h",
+            "summarizeBy": "none",
+            "lineageTag": "ec19e576-4574-59bc-807e-2cab968a57a3",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "closed_7d",
+            "dataType": "int64",
+            "sourceColumn": "closed_7d",
+            "summarizeBy": "none",
+            "lineageTag": "567cdb7f-11f0-573a-9934-bf8cf3178f3b",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "still_open",
+            "dataType": "int64",
+            "sourceColumn": "still_open",
+            "summarizeBy": "none",
+            "lineageTag": "1c06af92-2a2a-542e-81fb-366a7f11160b",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "bad_close_dates",
+            "dataType": "int64",
+            "sourceColumn": "bad_close_dates",
+            "summarizeBy": "none",
+            "lineageTag": "87f3123f-439c-5903-bf8c-e4db68de6881",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "full_week",
+            "dataType": "boolean",
+            "sourceColumn": "full_week",
+            "summarizeBy": "none",
+            "lineageTag": "79ca11cc-3fa9-5d0d-acd3-e47c737d278d",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Weekly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"bi\\e01_weekly_cube.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"year\", Int64.Type}, {\"week_start\", type date}, {\"borough\", type text}, {\"category\", type text}, {\"requests\", Int64.Type}, {\"closed_24h\", Int64.Type}, {\"closed_7d\", Int64.Type}, {\"still_open\", Int64.Type}, {\"bad_close_dates\", Int64.Type}}, \"en-US\"),",
+                "    FirstWeek = List.Min(Typed[week_start]),",
+                "    LastWeek = List.Max(Typed[week_start]),",
+                "    Result = Table.AddColumn(Typed, \"full_week\", each [week_start] <> FirstWeek and [week_start] <> LastWeek, type logical)",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Requests",
+            "expression": "SUM ( Weekly[request_count] )",
+            "formatString": "#,0",
+            "lineageTag": "3d651c39-a8d4-5dc7-bd41-8dd92bdeb87e",
+            "description": "Number of 311 service requests."
+          },
+          {
+            "name": "Closed in 24 h %",
+            "expression": "DIVIDE ( SUM ( Weekly[closed_24h] ), [Requests] )",
+            "formatString": "0.0%",
+            "lineageTag": "89300bee-a419-5571-bb85-6489811b450a",
+            "description": "Share closed within 24 hours. Still-open requests count as not closed."
+          },
+          {
+            "name": "Closed in 7 days %",
+            "expression": "DIVIDE ( SUM ( Weekly[closed_7d] ), [Requests] )",
+            "formatString": "0.0%",
+            "lineageTag": "6fb57e76-00a1-5705-aa60-97605b3e3658"
+          },
+          {
+            "name": "Still open %",
+            "expression": "DIVIDE ( SUM ( Weekly[still_open] ), [Requests] )",
+            "formatString": "0.0%",
+            "lineageTag": "4840069a-38d2-5cc5-9423-3601383505a4"
+          },
+          {
+            "name": "Years selected",
+            "expression": "DISTINCTCOUNT ( Weekly[year] )",
+            "formatString": "0",
+            "lineageTag": "7412e454-6ab7-5095-baa8-bd5f4721e60c"
+          },
+          {
+            "name": "Requests (full weeks)",
+            "expression": "CALCULATE ( [Requests], KEEPFILTERS ( Weekly[full_week] = TRUE () ) )",
+            "formatString": "#,0",
+            "lineageTag": "6d094652-e7c7-553b-9bee-99ff60d24890",
+            "description": "Leaves out the partial first and last weeks of the period."
+          },
+          {
+            "name": "Requests per 1,000 residents a year",
+            "expression": "VAR pop = SUM ( Borough[population_2020] )\nRETURN DIVIDE ( [Requests], pop ) * 1000 / [Years selected]",
+            "formatString": "#,0.0",
+            "lineageTag": "79109ecf-4b1d-5dda-91c4-2e6e8fca876e",
+            "description": "Requests divided by 2020 Census population, per year selected."
+          }
+        ]
+      },
+      {
+        "name": "Borough",
+        "columns": [
+          {
+            "name": "borough",
+            "dataType": "string",
+            "sourceColumn": "borough",
+            "summarizeBy": "none",
+            "lineageTag": "2c7ecaf2-21e5-5d52-9cc7-2d374f8a14e3",
+            "isHidden": true
+          },
+          {
+            "name": "Borough name",
+            "dataType": "string",
+            "sourceColumn": "Borough name",
+            "summarizeBy": "none",
+            "lineageTag": "33f548e5-0870-5a5b-9671-bd6515c07019",
+            "sortByColumn": "sort_order"
+          },
+          {
+            "name": "population_2020",
+            "dataType": "int64",
+            "sourceColumn": "population_2020",
+            "summarizeBy": "none",
+            "lineageTag": "e6479727-bb97-584b-b1bf-d1d73cd19887",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "sort_order",
+            "dataType": "int64",
+            "sourceColumn": "sort_order",
+            "summarizeBy": "none",
+            "lineageTag": "ba91e059-46e1-5fd8-8976-e61bbd346714",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Borough",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"bi\\e04_dim_borough.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"borough\", type text}, {\"borough_name\", type text}, {\"population_2020\", Int64.Type}}, \"en-US\"),",
+                "    WithUnspecified = Table.InsertRows(Typed, Table.RowCount(Typed), {[borough = \"UNSPECIFIED\", borough_name = \"Unspecified\", population_2020 = null]}),",
+                "    Renamed = Table.RenameColumns(WithUnspecified, {{\"borough_name\", \"Borough name\"}}),",
+                "    Result = Table.AddIndexColumn(Renamed, \"sort_order\", 1, 1, Int64.Type)",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Income group",
+        "description": "Closure rates by ZIP income quintile, raw and adjusted to the citywide complaint mix (outputs/a09_equity_resolution.csv).",
+        "columns": [
+          {
+            "name": "income_quintile",
+            "dataType": "int64",
+            "sourceColumn": "income_quintile",
+            "summarizeBy": "none",
+            "lineageTag": "a0c88b0f-a3da-552f-8e17-faea635d6be2",
+            "isHidden": true
+          },
+          {
+            "name": "Income group",
+            "dataType": "string",
+            "sourceColumn": "Income group",
+            "summarizeBy": "none",
+            "lineageTag": "a9b7b04d-34dc-5992-aa89-f7255f3a3cb0",
+            "sortByColumn": "income_quintile"
+          },
+          {
+            "name": "requests",
+            "dataType": "int64",
+            "sourceColumn": "requests",
+            "summarizeBy": "none",
+            "lineageTag": "bcdaab99-8da9-582d-9045-0970b6a34c53",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "raw_pct_closed_24h",
+            "dataType": "double",
+            "sourceColumn": "raw_pct_closed_24h",
+            "summarizeBy": "none",
+            "lineageTag": "354bc08e-d55f-5548-825d-2dba5114ebdd",
+            "isHidden": true
+          },
+          {
+            "name": "mix_adjusted_pct_closed_24h",
+            "dataType": "double",
+            "sourceColumn": "mix_adjusted_pct_closed_24h",
+            "summarizeBy": "none",
+            "lineageTag": "654f54b1-14bc-5d44-ae7b-5e7badb81336",
+            "isHidden": true
+          },
+          {
+            "name": "raw_pct_closed_7d",
+            "dataType": "double",
+            "sourceColumn": "raw_pct_closed_7d",
+            "summarizeBy": "none",
+            "lineageTag": "6454cd67-c464-5a85-af14-0465b5af08a0",
+            "isHidden": true
+          },
+          {
+            "name": "mix_adjusted_pct_closed_7d",
+            "dataType": "double",
+            "sourceColumn": "mix_adjusted_pct_closed_7d",
+            "summarizeBy": "none",
+            "lineageTag": "1290278f-57e7-5389-85aa-50b4c7b4f7aa",
+            "isHidden": true
+          },
+          {
+            "name": "closed_only_median_hours",
+            "dataType": "double",
+            "sourceColumn": "closed_only_median_hours",
+            "summarizeBy": "none",
+            "lineageTag": "8dda0b32-8e66-5538-a7f0-bb7d20dff09f",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Income group",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"outputs\\a09_equity_resolution.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"income_quintile\", Int64.Type}, {\"requests\", Int64.Type}, {\"closed_only_median_hours\", type number}, {\"raw_pct_closed_24h\", type number}, {\"mix_adjusted_pct_closed_24h\", type number}, {\"raw_pct_closed_7d\", type number}, {\"mix_adjusted_pct_closed_7d\", type number}}, \"en-US\"),",
+                "    Kept = Table.SelectColumns(Typed, {\"income_quintile\", \"requests\", \"closed_only_median_hours\", \"raw_pct_closed_24h\", \"mix_adjusted_pct_closed_24h\", \"raw_pct_closed_7d\", \"mix_adjusted_pct_closed_7d\"}),",
+                "    Result = Table.AddColumn(Kept, \"Income group\", each if [income_quintile] = 1 then \"Q1 lowest income\" else if [income_quintile] = 5 then \"Q5 highest income\" else \"Q\" & Text.From([income_quintile]), type text)",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Raw share",
+            "expression": "DIVIDE ( SUMX ( 'Income group', 'Income group'[raw_pct_closed_24h] * 'Income group'[requests] ), SUM ( 'Income group'[requests] ) ) / 100",
+            "formatString": "0.0%",
+            "lineageTag": "167f9d69-a120-5430-933a-598e39f51443",
+            "description": "Share closed within 24 hours, as filed."
+          },
+          {
+            "name": "Share adjusted for complaint mix",
+            "expression": "AVERAGE ( 'Income group'[mix_adjusted_pct_closed_24h] ) / 100",
+            "formatString": "0.0%",
+            "lineageTag": "f10d8ee5-72eb-5f49-8fbd-5658860d2d96",
+            "description": "Share closed within 24 hours if every income group had the citywide mix of 138 complaint types (direct standardisation). Read per group."
+          },
+          {
+            "name": "Median hours to close (closed only)",
+            "expression": "AVERAGE ( 'Income group'[closed_only_median_hours] )",
+            "formatString": "0.0",
+            "lineageTag": "e1e5f393-dd3d-5877-9a1a-200901e7e2ce"
+          }
+        ]
+      },
+      {
+        "name": "Time to close",
+        "description": "Kaplan-Meier share of requests still open by hour, all categories (outputs/a15_km_time_to_close.csv).",
+        "columns": [
+          {
+            "name": "income_quintile",
+            "dataType": "int64",
+            "sourceColumn": "income_quintile",
+            "summarizeBy": "none",
+            "lineageTag": "a0c88b0f-a3da-552f-8e17-faea635d6be2",
+            "isHidden": true
+          },
+          {
+            "name": "Income group",
+            "dataType": "string",
+            "sourceColumn": "Income group",
+            "summarizeBy": "none",
+            "lineageTag": "a9b7b04d-34dc-5992-aa89-f7255f3a3cb0",
+            "sortByColumn": "income_quintile"
+          },
+          {
+            "name": "Hours since opened",
+            "dataType": "int64",
+            "sourceColumn": "Hours since opened",
+            "summarizeBy": "none",
+            "lineageTag": "a14629d3-df97-5440-bd42-2eee08c613e7",
+            "formatString": "0"
+          },
+          {
+            "name": "share_still_open",
+            "dataType": "double",
+            "sourceColumn": "share_still_open",
+            "summarizeBy": "none",
+            "lineageTag": "85644faf-1dd5-58bc-ae3b-0d47f1f41cac",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Time to close",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"outputs\\a15_km_time_to_close.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"income_quintile\", Int64.Type}, {\"category\", type text}, {\"hours\", Int64.Type}, {\"share_still_open\", type number}}, \"en-US\"),",
+                "    AllCategories = Table.SelectRows(Typed, each [category] = \"All\"),",
+                "    Kept = Table.SelectColumns(AllCategories, {\"income_quintile\", \"hours\", \"share_still_open\"}),",
+                "    Renamed = Table.RenameColumns(Kept, {{\"hours\", \"Hours since opened\"}}),",
+                "    Result = Table.AddColumn(Renamed, \"Income group\", each if [income_quintile] = 1 then \"Q1 lowest income\" else if [income_quintile] = 5 then \"Q5 highest income\" else \"Q\" & Text.From([income_quintile]), type text)",
+                "in",
+                "    Result"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Still open",
+            "expression": "AVERAGE ( 'Time to close'[share_still_open] )",
+            "formatString": "0%",
+            "lineageTag": "7502284b-2a12-5807-9f55-59c105c3000e",
+            "description": "Kaplan-Meier estimate of the share still open."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "aa812610-71ad-52ed-a8d9-9884d0814269",
+        "fromTable": "Weekly",
+        "fromColumn": "borough",
+        "toTable": "Borough",
+        "toColumn": "borough"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"C:\\Users\\RyanH\\Claude Projects\\resume-projects\\sql-dashboard\\\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"Weekly\", \"Borough\", \"Income group\", \"Time to close\"]"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.148.1226.0"
+      }
+    ]
+  }
+}

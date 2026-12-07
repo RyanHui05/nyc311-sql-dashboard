@@ -1,0 +1,28 @@
+{
+  "name": "NYC311",
+  "dataColors": [
+    "#257DE0",
+    "#E8833A",
+    "#1B64BE",
+    "#84B9F3",
+    "#0E3D7E",
+    "#519CED",
+    "#8C8C8C",
+    "#B5B5B5"
+  ],
+  "foreground": "#252423",
+  "background": "#FFFFFF",
+  "tableAccent": "#257DE0",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#252423",
+      "fontSize": 10
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#252423",
+      "fontSize": 12
+    }
+  }
+}
