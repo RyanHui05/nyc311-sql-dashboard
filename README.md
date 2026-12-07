@@ -1,6 +1,8 @@
 # NYC 311: how fast are requests closed, and is it the same in every neighbourhood?
 
-**PostgreSQL · SQL (CTEs, window functions, LATERAL, GROUPING SETS, materialized view) · Python · HTML dashboard**
+**PostgreSQL · SQL (CTEs, window functions, LATERAL, GROUPING SETS, materialized view) · Python · HTML dashboard · Tableau**
+
+**Live Tableau Public dashboard:** [NYC 311 Service Requests 2023-2024](https://public.tableau.com/app/profile/ryan.hui1274/viz/NYC311ServiceRequests2023-2024/NYC311dashboard)
 
 ![Dashboard](docs/dashboard_top.png)
 
@@ -113,6 +115,11 @@ to fix the colour mode.
   days.
 - The colours were checked for colour-blind readers with a contrast and colour-vision validator. The map and the
   income groups use one-hue blue ramps.
+
+A Tableau Public version is live
+[here](https://public.tableau.com/app/profile/ryan.hui1274/viz/NYC311ServiceRequests2023-2024/NYC311dashboard):
+key figures, weekly requests, requests by category, raw vs adjusted 24-hour closure by income quintile, and
+how long requests stay open, with year, borough and category filters. It is built from `bi/nyc311_tableau.xlsx`.
 
 A full-page screenshot is in `docs/dashboard_screenshot.png`. To rebuild it in Tableau Public or Power BI, see
 [docs/REBUILD_IN_TABLEAU_POWERBI.md](docs/REBUILD_IN_TABLEAU_POWERBI.md); the CSV extracts are in `bi/`.
